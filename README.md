@@ -18,4 +18,8 @@
 
 [![Kinship showing four generations, with Ira Mehta selected and her relatives in the side panel](docs/kinship.png)](https://varunsudarshan.github.io/gramps-kinship/)
 
+## What’s next
+
+We’re planning to let you share selected branches of your tree. People you invite will be able to view those branches and suggest corrections or new relatives for you to review.
+
 > **Disclaimer** — Kinship is 100% vibe coded.
