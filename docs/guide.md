@@ -112,9 +112,12 @@ Click **+** on any person’s card to add a parent, sibling, partner or child. C
 npm ci
 npm test
 npm run build
+npm run check
 ```
 
 The build produces `dist/plugin.js`, the self-hosted mirror and `demo.html`. Open the demo locally to try changes with fictional records.
+
+GitHub Actions runs these commands on pushes, pull requests and published releases. On tags and releases, the Gramps Web checker also compares the tag with the manifest version. To test a proposed tag locally, run `npm run check -- --tag v1.1.1` with the intended version.
 
 <details>
 <summary><strong>Browser and integration tests</strong></summary>
