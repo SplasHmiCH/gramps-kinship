@@ -1,49 +1,112 @@
-# Kinship for Gramps Web
+<p align="center">
+  <a href="https://varunsudarshan.github.io/gramps-kinship/"><img src="docs/banner.svg" alt="Kinship for Gramps Web" width="100%"></a>
+</p>
 
-Explore a family tree, trace the connection between two people, and add relatives without leaving the chart.
+<p align="center">
+  <strong>Explore your family tree and add relatives directly from the chart.</strong>
+</p>
 
-**[Try the interactive demo](https://varunsudarshan.github.io/gramps-kinship/)** · [Download the latest release](https://github.com/varunsudarshan/gramps-kinship/releases/latest) · [Installation](#installation)
+<p align="center">
+  <a href="https://varunsudarshan.github.io/gramps-kinship/"><strong>Live demo</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/varunsudarshan/gramps-kinship/releases/download/v1.1.1/kinship-1.1.1.zip">Download v1.1.1</a>
+  &nbsp;·&nbsp;
+  <a href="#installation">Install</a>
+</p>
 
-[![Four generations of a fictional family in Kinship, with Ira Mehta selected](docs/kinship.png)](https://varunsudarshan.github.io/gramps-kinship/)
+[![Kinship showing four generations, with Ira Mehta selected and her relatives in the side panel](docs/kinship.png)](https://varunsudarshan.github.io/gramps-kinship/)
 
-The demo runs in your browser with a fictional family. Try tracing a path from Ira Mehta to Vikram Mehta, or click **+** on a card to add a child. Reload to reset your edits. You can also open `demo.html` offline.
+**Try it in the [demo](https://varunsudarshan.github.io/gramps-kinship/).** Click the **+** on Ira Mehta’s card, choose **Child**, and add a name. The new card appears alongside Leela and Kabir. The demo uses a fictional family, needs no account, and resets when you reload.
 
-## Explore the tree
+## Explore a branch
 
-- **Find a person.** Press `/` and enter a name or Gramps ID. Click, tap or use the arrow keys and Enter to open their family. Back returns to the previous person.
-- **Follow a branch.** Switch between Family, Ancestors and Descendants. Choose up to five generations in each direction. Select a card to focus on that person's branch.
-- **Trace a relationship.** Choose the connected nodes icon and search for a second person. The path follows recorded family links, including siblings and partners.
-- **Navigate on mobile.** Drag with one finger or pinch anywhere on the tree to zoom. On a desktop, drag the background or use the scroll wheel. Choose Fit to see the whole branch.
+- **Find anyone.** Press <kbd>/</kbd> and enter a name or Gramps ID. Pick a result to open their family. Use **Previous person** to retrace your steps or **Home person** to return home.
+- **Change the view.** Choose **Family**, **Ancestors** or **Descendants** and show up to five generations in each direction. Select any card to explore that person’s branch.
+- **Move around.** Drag to pan, pinch or scroll to zoom, and choose **Fit tree** to see the whole branch. [See the mobile layout in dark mode](docs/mobile.png).
 
-| Add a relative | Relationship path | Mobile view |
-| --- | --- | --- |
-| ![Choosing a family for a new child](docs/add-relative.png) | ![Path from Ira to her grandfather](docs/path.png) | <img src="docs/mobile.png" width="200" alt="Kinship in dark mode on a phone"> |
+## Add relatives and trace connections
+
+| Add a relative | Find a relationship path |
+| --- | --- |
+| Choose a parent, sibling, partner or child. If they’re already in Gramps, use **Link existing** and check their ID. | Select a person, choose **Find relationship path** in the toolbar, then search for someone else. |
+| ![Adding Priya Sen as a child of Ira Mehta and Arjun Sen](docs/add-relative.png) | ![The path from Ira through her father Dev to her grandfather Vikram](docs/path.png) |
+| For people with multiple partners, choose the family the new relative belongs to. | The shortest path follows recorded family links, including partners and siblings. Select any step to explore that branch. |
+
+**Privacy and permissions.** Kinship reads the people and families visible to your Gramps Web account into browser memory. Edits go to your own Gramps Web server. Kinship sends no family records to the public demo or to analytics services.
 
 ## Installation
 
-Tested with **Gramps Web 26.12.1** and **plugin API 1.0**. Kinship is distributed through a self-hosted plugin mirror. It is not listed in the official plugin registry.
+Tested with **Gramps Web 26.12.1** and **plugin API 1.0**. Kinship uses a **self-hosted plugin mirror**. The official registry does not list it.
 
-1. Download `kinship-1.1.1.zip` from the [release](https://github.com/varunsudarshan/gramps-kinship/releases/tag/v1.1.1) and extract it. The archive contains the complete `mirror/` directory, an example configuration and the standalone plugin bundle in `dist/`.
-2. Serve `mirror/` at `/kinship-mirror/` on the same HTTPS origin as Gramps Web. Merge [config.example.js](config.example.js) into your frontend `config.js`. Keep existing settings and append the new mirror to any mirrors you already use.
-3. For Docker, add these read-only mounts under the web service's existing `volumes` list. Adjust the host paths to match the extracted files.
+### 1. Server administrator · Host the plugin
 
-   ```yaml
-   - ./mirror:/app/static/kinship-mirror:ro
-   - ./config.js:/app/static/config.js:ro
-   ```
+[Download the installation ZIP](https://github.com/varunsudarshan/gramps-kinship/releases/download/v1.1.1/kinship-1.1.1.zip) and extract it. The [release](https://github.com/varunsudarshan/gramps-kinship/releases/latest) includes the ready-to-serve `mirror/` directory, an example configuration, the standalone bundle and an offline demo.
 
-4. Apply the configuration and check that `/kinship-mirror/index.json` returns the plugin index. As a tree owner, open **Settings → Plugins**, install **Kinship** and enable its sidebar entry.
-5. Sign in with a single-tree account and enable **Load** in each browser. Select **Kinship** in the sidebar or open `/plugin/kinship/tree`. Gramps Web blocks plugins for server administrators who have access to other trees.
+Serve `mirror/` at `/kinship-mirror/` on the same HTTPS origin as Gramps Web. To use only Kinship’s mirror, start with [config.example.js](config.example.js). To keep the official mirror available too, use both entries below. Merge these settings into your frontend `config.js` to preserve any existing configuration.
 
-To update, deploy the new mirror files, keep older release directories, then use the update action in plugin settings. Each browser must approve the new version.
+```js
+window.grampsjsConfig = {
+  pluginsEnabled: true,
+  pluginMirrors: [
+    { name: 'Gramps Web', url: 'https://plugins.grampsweb.org' },
+    { name: 'Kinship', url: new URL('/kinship-mirror', location.origin).href },
+  ],
+}
+```
 
-## Editing and privacy
+<details>
+<summary><strong>Docker Compose setup</strong></summary>
 
-Kinship uses the signed-in user's Gramps Web permissions. Viewers can explore. Adding a relative requires both `AddObject` and `EditObject`. The plugin reads the visible people and families into memory and uses the host API for all writes. It sends no records to the demo site or analytics services.
+Place `mirror/` and `config.js` beside your Compose file. Add these two mounts to the Gramps Web service’s existing `volumes` list. Keep all current database and media mounts.
 
-- Click **+** to create a person or **Link existing** to connect an existing record. Check the Gramps ID when names match.
-- Choose the family carefully when a person has multiple partners. You can also start a separate family for a new partner or child.
-- When adding a new person to an existing family, Gramps saves the person and the link in two requests. If linking fails, check for the saved person before retrying. Avoid simultaneous edits to the same family.
+```yaml
+- ./mirror:/app/static/kinship-mirror:ro
+- ./config.js:/app/static/config.js:ro
+```
+
+Apply the Compose changes. If your service is named `grampsweb`, run `docker compose up -d --no-deps grampsweb`. This can briefly restart the web service.
+
+</details>
+
+Open `/kinship-mirror/index.json` on your Gramps Web site. Check that it returns JSON containing `local/kinship`.
+
+### 2. Tree owner · Install Kinship
+
+Open **Settings → Plugins**, install **Kinship**, and enable its sidebar entry.
+
+### 3. Each user · Load the tree
+
+Sign in with a single-tree account. In **Settings → Plugins**, turn on **Load** for Kinship. Open **Kinship** from the sidebar or visit `/plugin/kinship/tree`. Approve the plugin in each browser you use.
+
+## Troubleshooting
+
+<details>
+<summary><strong>Kinship is missing from the sidebar</strong></summary>
+
+Check the mirror URL, the owner’s sidebar setting and the **Load** switch in this browser. Gramps Web blocks plugins for server administrators with cross-tree access. Use a single-tree account to open the view.
+
+</details>
+
+<details>
+<summary><strong>I can see the tree but there’s no + button</strong></summary>
+
+Adding relatives requires both `AddObject` and `EditObject`. An Editor account has both permissions. Viewers can still explore the tree.
+
+</details>
+
+<details>
+<summary><strong>A person was saved but the family link failed</strong></summary>
+
+Adding a new person to an existing family takes two requests. Search for the saved person and use **Link existing** to retry the second step. Check their ID first to avoid creating a duplicate.
+
+</details>
+
+<details>
+<summary><strong>How do I update Kinship?</strong></summary>
+
+Deploy the new mirror files and keep earlier release directories. The tree owner can then update Kinship in **Settings → Plugins**. Each user approves the updated version in their browser.
+
+</details>
 
 ## Development
 
@@ -53,10 +116,15 @@ npm test
 npm run build
 ```
 
-The build writes `dist/plugin.js`, the mirror files and a self-contained demo. Run `node tests/search.js` and `node tests/touch.js` with `CDP_URL` set to a disposable Chromium debugging endpoint and `DEMO_URL` set to the demo URL visible to that browser.
+The build produces `dist/plugin.js`, the self-hosted mirror and `demo.html`. Open the demo locally to try changes with fictional records.
+
+<details>
+<summary><strong>Browser and integration tests</strong></summary>
+
+Set `CDP_URL` to a disposable Chromium debugging endpoint and `DEMO_URL` to the demo URL visible to that browser. Run `node tests/search.js` and `node tests/touch.js`.
 
 The integration test `node tests/sandbox.js` writes fictional records. Use an isolated disposable Gramps Web container on the Docker bridge. Set `TEST_URL`, `TEST_USERNAME` and `TEST_PASSWORD` for a test Editor account.
 
-## License
+</details>
 
-[MIT](LICENSE). The build includes third-party notices for Lit and Lucide.
+[Report a bug or request a feature](https://github.com/varunsudarshan/gramps-kinship/issues/new) · [MIT license](LICENSE) · [Third-party notices](https://github.com/varunsudarshan/gramps-kinship/releases/download/v1.1.1/THIRD_PARTY_LICENSES.txt)
