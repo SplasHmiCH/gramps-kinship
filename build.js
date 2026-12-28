@@ -2,15 +2,21 @@ import { build } from 'esbuild'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 const manifest = JSON.parse(readFileSync('manifest.json'))
+const pkg = JSON.parse(readFileSync('package.json'))
+if (manifest.version !== pkg.version)
+  throw new Error('Package and manifest versions differ')
+const options = {
+  bundle: true,
+  format: 'esm',
+  minify: true,
+  legalComments: 'eof',
+  loader: { '.css': 'text', '.svg': 'dataurl' },
+  write: false,
+}
 const bundle = (
   await build({
+    ...options,
     entryPoints: ['plugin.js'],
-    bundle: true,
-    format: 'esm',
-    minify: true,
-    legalComments: 'eof',
-    loader: { '.css': 'text', '.svg': 'dataurl' },
-    write: false,
   })
 ).outputFiles[0].text
 const id = 'local/kinship'
@@ -48,12 +54,36 @@ const licenses = [
   )
   .join('\n\n')
 writeFileSync(dir + 'THIRD_PARTY_LICENSES.txt', licenses)
-const demo = readFileSync('demo.js', 'utf8').replace(
-  'await register(',
-  'await ' + bundle.match(/export\{(\w+) as register\}/)[1] + '(',
-)
+mkdirSync('dist', { recursive: true })
+writeFileSync('dist/plugin.js', bundle)
+writeFileSync('dist/manifest.json', readFileSync('manifest.json'))
+writeFileSync('dist/THIRD_PARTY_LICENSES.txt', licenses)
+writeFileSync('dist/LICENSE', readFileSync('LICENSE'))
+const demo = (await build({ ...options, entryPoints: ['demo.js'] }))
+  .outputFiles[0].text
 writeFileSync(
   'demo.html',
-  `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kinship · Sample tree</title><style>body{margin:0;background:#e8ede8}kinship-tree{--height:100dvh}</style><body><kinship-tree active></kinship-tree><script type="module">${bundle}\n{\n${demo}\n}</script></body></html>`,
+  `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try Kinship for Gramps Web with a fictional family. Explore relationships, find a path and add relatives.">
+<title>Kinship · Interactive demo</title>
+<style>
+body{margin:0;background:#e8ede8}
+nav{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 16px;color:#e7f6ee;background:#163f36;font:13px system-ui,sans-serif}
+nav b{color:#ffe2ad;margin-right:8px}nav a{color:inherit;text-underline-offset:3px}
+kinship-tree{--height:calc(100dvh - 36px)}
+@media(max-width:520px){nav{padding:0 9px;font-size:11px}nav span{display:none}}
+</style>
+<body>
+<nav><div><b>Demo</b>Fictional family<span> · Edits reset on reload</span></div><a href="https://github.com/varunsudarshan/gramps-kinship">View on GitHub ↗</a></nav>
+<kinship-tree active></kinship-tree>
+<script type="module">${demo}</script>
+<!--
+${readFileSync('LICENSE', 'utf8')}
+${licenses}
+-->
+</body></html>`,
 )
 console.log('Built', dir)

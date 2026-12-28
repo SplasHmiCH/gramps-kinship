@@ -1,3 +1,5 @@
+import { register } from './plugin.js'
+
 await register({ ready: async () => {}, registerView: () => {} })
 const people = [
   ['Ira', 'Mehta', 0, '1992-03-18', '', 'Pune, India'],

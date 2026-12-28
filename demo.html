@@ -1,6 +1,22 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kinship · Sample tree</title><style>body{margin:0;background:#e8ede8}kinship-tree{--height:100dvh}</style><body><kinship-tree active></kinship-tree><script type="module">var de=globalThis,ue=de.ShadowRoot&&(de.ShadyCSS===void 0||de.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,Re=Symbol(),nt=new WeakMap,Y=class{constructor(e,t,r){if(this._$cssResult$=!0,r!==Re)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=e,this.t=t}get styleSheet(){let e=this.o,t=this.t;if(ue&&e===void 0){let r=t!==void 0&&t.length===1;r&&(e=nt.get(t)),e===void 0&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),r&&nt.set(t,e))}return e}toString(){return this.cssText}},pe=o=>new Y(typeof o=="string"?o:o+"",void 0,Re),Be=(o,...e)=>{let t=o.length===1?o[0]:e.reduce((r,a,s)=>r+(l=>{if(l._$cssResult$===!0)return l.cssText;if(typeof l=="number")return l;throw Error("Value passed to 'css' function must be a 'css' function result: "+l+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(a)+o[s+1],o[0]);return new Y(t,o,Re)},mt=(o,e)=>{if(ue)o.adoptedStyleSheets=e.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(let t of e){let r=document.createElement("style"),a=de.litNonce;a!==void 0&&r.setAttribute("nonce",a),r.textContent=t.cssText,o.appendChild(r)}},De=ue?o=>o:o=>o instanceof CSSStyleSheet?(e=>{let t="";for(let r of e.cssRules)t+=r.cssText;return pe(t)})(o):o;var{is:Kt,defineProperty:Jt,getOwnPropertyDescriptor:Qt,getOwnPropertyNames:Zt,getOwnPropertySymbols:Yt,getPrototypeOf:er}=Object,ne=globalThis,xt=ne.trustedTypes,tr=xt?xt.emptyScript:"",rr=ne.reactiveElementPolyfillSupport,ee=(o,e)=>o,Te={toAttribute(o,e){switch(e){case Boolean:o=o?tr:null;break;case Object:case Array:o=o==null?o:JSON.stringify(o)}return o},fromAttribute(o,e){let t=o;switch(e){case Boolean:t=o!==null;break;case Number:t=o===null?null:Number(o);break;case Object:case Array:try{t=JSON.parse(o)}catch{t=null}}return t}},ct=(o,e)=>!Kt(o,e),ht={attribute:!0,type:String,converter:Te,reflect:!1,useDefault:!1,hasChanged:ct};Symbol.metadata??=Symbol("metadata"),ne.litPropertyMetadata??=new WeakMap;var T=class extends HTMLElement{static addInitializer(e){this._$Ei(),(this.l??=[]).push(e)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(e,t=ht){if(t.state&&(t.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(e)&&((t=Object.create(t)).wrapped=!0),this.elementProperties.set(e,t),!t.noAccessor){let r=Symbol(),a=this.getPropertyDescriptor(e,r,t);a!==void 0&&Jt(this.prototype,e,a)}}static getPropertyDescriptor(e,t,r){let{get:a,set:s}=Qt(this.prototype,e)??{get(){return this[t]},set(l){this[t]=l}};return{get:a,set(l){let i=a?.call(this);s?.call(this,l),this.requestUpdate(e,i,r)},configurable:!0,enumerable:!0}}static getPropertyOptions(e){return this.elementProperties.get(e)??ht}static _$Ei(){if(this.hasOwnProperty(ee("elementProperties")))return;let e=er(this);e.finalize(),e.l!==void 0&&(this.l=[...e.l]),this.elementProperties=new Map(e.elementProperties)}static finalize(){if(this.hasOwnProperty(ee("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(ee("properties"))){let t=this.properties,r=[...Zt(t),...Yt(t)];for(let a of r)this.createProperty(a,t[a])}let e=this[Symbol.metadata];if(e!==null){let t=litPropertyMetadata.get(e);if(t!==void 0)for(let[r,a]of t)this.elementProperties.set(r,a)}this._$Eh=new Map;for(let[t,r]of this.elementProperties){let a=this._$Eu(t,r);a!==void 0&&this._$Eh.set(a,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(e){let t=[];if(Array.isArray(e)){let r=new Set(e.flat(1/0).reverse());for(let a of r)t.unshift(De(a))}else e!==void 0&&t.push(De(e));return t}static _$Eu(e,t){let r=t.attribute;return r===!1?void 0:typeof r=="string"?r:typeof e=="string"?e.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(e=>this.enableUpdating=e),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(e=>e(this))}addController(e){(this._$EO??=new Set).add(e),this.renderRoot!==void 0&&this.isConnected&&e.hostConnected?.()}removeController(e){this._$EO?.delete(e)}_$E_(){let e=new Map,t=this.constructor.elementProperties;for(let r of t.keys())this.hasOwnProperty(r)&&(e.set(r,this[r]),delete this[r]);e.size>0&&(this._$Ep=e)}createRenderRoot(){let e=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return mt(e,this.constructor.elementStyles),e}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(e=>e.hostConnected?.())}enableUpdating(e){}disconnectedCallback(){this._$EO?.forEach(e=>e.hostDisconnected?.())}attributeChangedCallback(e,t,r){this._$AK(e,r)}_$ET(e,t){let r=this.constructor.elementProperties.get(e),a=this.constructor._$Eu(e,r);if(a!==void 0&&r.reflect===!0){let s=(r.converter?.toAttribute!==void 0?r.converter:Te).toAttribute(t,r.type);this._$Em=e,s==null?this.removeAttribute(a):this.setAttribute(a,s),this._$Em=null}}_$AK(e,t){let r=this.constructor,a=r._$Eh.get(e);if(a!==void 0&&this._$Em!==a){let s=r.getPropertyOptions(a),l=typeof s.converter=="function"?{fromAttribute:s.converter}:s.converter?.fromAttribute!==void 0?s.converter:Te;this._$Em=a;let i=l.fromAttribute(t,s.type);this[a]=i??this._$Ej?.get(a)??i,this._$Em=null}}requestUpdate(e,t,r,a=!1,s){if(e!==void 0){let l=this.constructor;if(a===!1&&(s=this[e]),r??=l.getPropertyOptions(e),!((r.hasChanged??ct)(s,t)||r.useDefault&&r.reflect&&s===this._$Ej?.get(e)&&!this.hasAttribute(l._$Eu(e,r))))return;this.C(e,t,r)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(e,t,{useDefault:r,reflect:a,wrapped:s},l){r&&!(this._$Ej??=new Map).has(e)&&(this._$Ej.set(e,l??t??this[e]),s!==!0||l!==void 0)||(this._$AL.has(e)||(this.hasUpdated||r||(t=void 0),this._$AL.set(e,t)),a===!0&&this._$Em!==e&&(this._$Eq??=new Set).add(e))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}let e=this.scheduleUpdate();return e!=null&&await e,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(let[a,s]of this._$Ep)this[a]=s;this._$Ep=void 0}let r=this.constructor.elementProperties;if(r.size>0)for(let[a,s]of r){let{wrapped:l}=s,i=this[a];l!==!0||this._$AL.has(a)||i===void 0||this.C(a,void 0,s,i)}}let e=!1,t=this._$AL;try{e=this.shouldUpdate(t),e?(this.willUpdate(t),this._$EO?.forEach(r=>r.hostUpdate?.()),this.update(t)):this._$EM()}catch(r){throw e=!1,this._$EM(),r}e&&this._$AE(t)}willUpdate(e){}_$AE(e){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(e)),this.updated(e)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(e){return!0}update(e){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM()}updated(e){}firstUpdated(e){}};T.elementStyles=[],T.shadowRootOptions={mode:"open"},T[ee("elementProperties")]=new Map,T[ee("finalized")]=new Map,rr?.({ReactiveElement:T}),(ne.reactiveElementVersions??=[]).push("2.1.2");var Le=globalThis,gt=o=>o,me=Le.trustedTypes,bt=me?me.createPolicy("lit-html",{createHTML:o=>o}):void 0,qe="$lit$",F=`lit$${Math.random().toFixed(9).slice(2)}$`,Ee="?"+F,ar=`<${Ee}>`,z=document,re=()=>z.createComment(""),ae=o=>o===null||typeof o!="object"&&typeof o!="function",Ue=Array.isArray,At=o=>Ue(o)||typeof o?.[Symbol.iterator]=="function",Fe=`[ 	
-\f\r]`,te=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,Ct=/-->/g,vt=/>/g,H=RegExp(`>|${Fe}(?:([^\\s"'>=/]+)(${Fe}*=${Fe}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`,"g"),wt=/'/g,St=/"/g,$t=/^(?:script|style|textarea|title)$/i,He=o=>(e,...t)=>({_$litType$:o,strings:e,values:t}),x=He(1),kt=He(2),wr=He(3),L=Symbol.for("lit-noChange"),h=Symbol.for("lit-nothing"),yt=new WeakMap,O=z.createTreeWalker(z,129);function Pt(o,e){if(!Ue(o)||!o.hasOwnProperty("raw"))throw Error("invalid template strings array");return bt!==void 0?bt.createHTML(e):e}var Mt=(o,e)=>{let t=o.length-1,r=[],a,s=e===2?"<svg>":e===3?"<math>":"",l=te;for(let i=0;i<t;i++){let f=o[i],u,b,d=-1,c=0;for(;c<f.length&&(l.lastIndex=c,b=l.exec(f),b!==null);)c=l.lastIndex,l===te?b[1]==="!--"?l=Ct:b[1]!==void 0?l=vt:b[2]!==void 0?($t.test(b[2])&&(a=RegExp("</"+b[2],"g")),l=H):b[3]!==void 0&&(l=H):l===H?b[0]===">"?(l=a??te,d=-1):b[1]===void 0?d=-2:(d=l.lastIndex-b[2].length,u=b[1],l=b[3]===void 0?H:b[3]==='"'?St:wt):l===St||l===wt?l=H:l===Ct||l===vt?l=te:(l=H,a=void 0);let m=l===H&&o[i+1].startsWith("/>")?" ":"";s+=l===te?f+ar:d>=0?(r.push(u),f.slice(0,d)+qe+f.slice(d)+F+m):f+F+(d===-2?i:m)}return[Pt(o,s+(o[t]||"<?>")+(e===2?"</svg>":e===3?"</math>":"")),r]},oe=class o{constructor({strings:e,_$litType$:t},r){let a;this.parts=[];let s=0,l=0,i=e.length-1,f=this.parts,[u,b]=Mt(e,t);if(this.el=o.createElement(u,r),O.currentNode=this.el.content,t===2||t===3){let d=this.el.content.firstChild;d.replaceWith(...d.childNodes)}for(;(a=O.nextNode())!==null&&f.length<i;){if(a.nodeType===1){if(a.hasAttributes())for(let d of a.getAttributeNames())if(d.endsWith(qe)){let c=b[l++],m=a.getAttribute(d).split(F),S=/([.?@])?(.*)/.exec(c);f.push({type:1,index:s,name:S[2],strings:m,ctor:S[1]==="."?he:S[1]==="?"?ce:S[1]==="@"?ge:V}),a.removeAttribute(d)}else d.startsWith(F)&&(f.push({type:6,index:s}),a.removeAttribute(d));if($t.test(a.tagName)){let d=a.textContent.split(F),c=d.length-1;if(c>0){a.textContent=me?me.emptyScript:"";for(let m=0;m<c;m++)a.append(d[m],re()),O.nextNode(),f.push({type:2,index:++s});a.append(d[c],re())}}}else if(a.nodeType===8)if(a.data===Ee)f.push({type:2,index:s});else{let d=-1;for(;(d=a.data.indexOf(F,d+1))!==-1;)f.push({type:7,index:s}),d+=F.length-1}s++}}static createElement(e,t){let r=z.createElement("template");return r.innerHTML=e,r}};function I(o,e,t=o,r){if(e===L)return e;let a=r!==void 0?t._$Co?.[r]:t._$Cl,s=ae(e)?void 0:e._$litDirective$;return a?.constructor!==s&&(a?._$AO?.(!1),s===void 0?a=void 0:(a=new s(o),a._$AT(o,t,r)),r!==void 0?(t._$Co??=[])[r]=a:t._$Cl=a),a!==void 0&&(e=I(o,a._$AS(o,e.values),a,r)),e}var xe=class{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){let{el:{content:t},parts:r}=this._$AD,a=(e?.creationScope??z).importNode(t,!0);O.currentNode=a;let s=O.nextNode(),l=0,i=0,f=r[0];for(;f!==void 0;){if(l===f.index){let u;f.type===2?u=new W(s,s.nextSibling,this,e):f.type===1?u=new f.ctor(s,f.name,f.strings,this,e):f.type===6&&(u=new be(s,this,e)),this._$AV.push(u),f=r[++i]}l!==f?.index&&(s=O.nextNode(),l++)}return O.currentNode=z,a}p(e){let t=0;for(let r of this._$AV)r!==void 0&&(r.strings!==void 0?(r._$AI(e,r,t),t+=r.strings.length-2):r._$AI(e[t])),t++}},W=class o{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,r,a){this.type=2,this._$AH=h,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=r,this.options=a,this._$Cv=a?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode,t=this._$AM;return t!==void 0&&e?.nodeType===11&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=I(this,e,t),ae(e)?e===h||e==null||e===""?(this._$AH!==h&&this._$AR(),this._$AH=h):e!==this._$AH&&e!==L&&this._(e):e._$litType$!==void 0?this.$(e):e.nodeType!==void 0?this.T(e):At(e)?this.k(e):this._(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==h&&ae(this._$AH)?this._$AA.nextSibling.data=e:this.T(z.createTextNode(e)),this._$AH=e}$(e){let{values:t,_$litType$:r}=e,a=typeof r=="number"?this._$AC(e):(r.el===void 0&&(r.el=oe.createElement(Pt(r.h,r.h[0]),this.options)),r);if(this._$AH?._$AD===a)this._$AH.p(t);else{let s=new xe(a,this),l=s.u(this.options);s.p(t),this.T(l),this._$AH=s}}_$AC(e){let t=yt.get(e.strings);return t===void 0&&yt.set(e.strings,t=new oe(e)),t}k(e){Ue(this._$AH)||(this._$AH=[],this._$AR());let t=this._$AH,r,a=0;for(let s of e)a===t.length?t.push(r=new o(this.O(re()),this.O(re()),this,this.options)):r=t[a],r._$AI(s),a++;a<t.length&&(this._$AR(r&&r._$AB.nextSibling,a),t.length=a)}_$AR(e=this._$AA.nextSibling,t){for(this._$AP?.(!1,!0,t);e!==this._$AB;){let r=gt(e).nextSibling;gt(e).remove(),e=r}}setConnected(e){this._$AM===void 0&&(this._$Cv=e,this._$AP?.(e))}},V=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,r,a,s){this.type=1,this._$AH=h,this._$AN=void 0,this.element=e,this.name=t,this._$AM=a,this.options=s,r.length>2||r[0]!==""||r[1]!==""?(this._$AH=Array(r.length-1).fill(new String),this.strings=r):this._$AH=h}_$AI(e,t=this,r,a){let s=this.strings,l=!1;if(s===void 0)e=I(this,e,t,0),l=!ae(e)||e!==this._$AH&&e!==L,l&&(this._$AH=e);else{let i=e,f,u;for(e=s[0],f=0;f<s.length-1;f++)u=I(this,i[r+f],t,f),u===L&&(u=this._$AH[f]),l||=!ae(u)||u!==this._$AH[f],u===h?e=h:e!==h&&(e+=(u??"")+s[f+1]),this._$AH[f]=u}l&&!a&&this.j(e)}j(e){e===h?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??"")}},he=class extends V{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===h?void 0:e}},ce=class extends V{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==h)}},ge=class extends V{constructor(e,t,r,a,s){super(e,t,r,a,s),this.type=5}_$AI(e,t=this){if((e=I(this,e,t,0)??h)===L)return;let r=this._$AH,a=e===h&&r!==h||e.capture!==r.capture||e.once!==r.once||e.passive!==r.passive,s=e!==h&&(r===h||a);a&&this.element.removeEventListener(this.name,this,r),s&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}},be=class{constructor(e,t,r){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=r}get _$AU(){return this._$AM._$AU}_$AI(e){I(this,e)}},_t={M:qe,P:F,A:Ee,C:1,L:Mt,R:xe,D:At,V:I,I:W,H:V,N:ce,U:ge,B:he,F:be},or=Le.litHtmlPolyfillSupport;or?.(oe,W),(Le.litHtmlVersions??=[]).push("3.3.3");var Rt=(o,e,t)=>{let r=t?.renderBefore??e,a=r._$litPart$;if(a===void 0){let s=t?.renderBefore??null;r._$litPart$=a=new W(e.insertBefore(re(),s),s,void 0,t??{})}return a._$AI(o),a};var Oe=globalThis,E=class extends T{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){let e=super.createRenderRoot();return this.renderOptions.renderBefore??=e.firstChild,e}update(e){let t=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(e),this._$Do=Rt(t,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return L}};E._$litElement$=!0,E.finalized=!0,Oe.litElementHydrateSupport?.({LitElement:E});var sr=Oe.litElementPolyfillSupport;sr?.({LitElement:E});(Oe.litElementVersions??=[]).push("4.2.2");var Bt={ATTRIBUTE:1,CHILD:2,PROPERTY:3,BOOLEAN_ATTRIBUTE:4,EVENT:5,ELEMENT:6},Dt=o=>(...e)=>({_$litDirective$:o,values:e}),Ce=class{constructor(e){}get _$AU(){return this._$AM._$AU}_$AT(e,t,r){this._$Ct=e,this._$AM=t,this._$Ci=r}_$AS(e,t){return this.update(e,t)}update(e,t){return this.render(...t)}};var{I:lr}=_t,Tt=o=>o;var Ft=()=>document.createComment(""),X=(o,e,t)=>{let r=o._$AA.parentNode,a=e===void 0?o._$AB:e._$AA;if(t===void 0){let s=r.insertBefore(Ft(),a),l=r.insertBefore(Ft(),a);t=new lr(s,l,o,o.options)}else{let s=t._$AB.nextSibling,l=t._$AM,i=l!==o;if(i){let f;t._$AQ?.(o),t._$AM=o,t._$AP!==void 0&&(f=o._$AU)!==l._$AU&&t._$AP(f)}if(s!==a||i){let f=t._$AA;for(;f!==s;){let u=Tt(f).nextSibling;Tt(r).insertBefore(f,a),f=u}}}return t},U=(o,e,t=o)=>(o._$AI(e,t),o),fr={},Lt=(o,e=fr)=>o._$AH=e,qt=o=>o._$AH,ve=o=>{o._$AR(),o._$AA.remove()};var Et=(o,e,t)=>{let r=new Map;for(let a=e;a<=t;a++)r.set(o[a],a);return r},Ut=Dt(class extends Ce{constructor(o){if(super(o),o.type!==Bt.CHILD)throw Error("repeat() can only be used in text expressions")}dt(o,e,t){let r;t===void 0?t=e:e!==void 0&&(r=e);let a=[],s=[],l=0;for(let i of o)a[l]=r?r(i,l):l,s[l]=t(i,l),l++;return{values:s,keys:a}}render(o,e,t){return this.dt(o,e,t).values}update(o,[e,t,r]){let a=qt(o),{values:s,keys:l}=this.dt(e,t,r);if(!Array.isArray(a))return this.ut=l,s;let i=this.ut??=[],f=[],u,b,d=0,c=a.length-1,m=0,S=s.length-1;for(;d<=c&&m<=S;)if(a[d]===null)d++;else if(a[c]===null)c--;else if(i[d]===l[m])f[m]=U(a[d],s[m]),d++,m++;else if(i[c]===l[S])f[S]=U(a[c],s[S]),c--,S--;else if(i[d]===l[S])f[S]=U(a[d],s[S]),X(o,f[S+1],a[d]),d++,S--;else if(i[c]===l[m])f[m]=U(a[c],s[m]),X(o,a[d],a[c]),c--,m++;else if(u===void 0&&(u=Et(l,m,S),b=Et(i,d,c)),u.has(i[d]))if(u.has(i[c])){let B=b.get(l[m]),Q=B!==void 0?a[B]:null;if(Q===null){let Z=X(o,a[d]);U(Z,s[m]),f[m]=Z}else f[m]=U(Q,s[m]),X(o,a[d],Q),a[B]=null;m++}else ve(a[c]),c--;else ve(a[d]),d++;for(;m<=S;){let B=X(o,f[S+1]);U(B,s[m]),f[m++]=B}for(;d<=c;){let B=a[d++];B!==null&&ve(B)}return this.ut=l,Lt(o,f),L}});var Ht=(o,e,t=[])=>{let r=document.createElementNS("http://www.w3.org/2000/svg",o);return Object.keys(e).forEach(a=>{r.setAttribute(a,String(e[a]))}),t.length&&t.forEach(a=>{let s=Ht(...a);r.appendChild(s)}),r},ze=([o,e,t])=>Ht(o,e,t);var p={xmlns:"http://www.w3.org/2000/svg",width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"};var Ie=["svg",p,[["path",{d:"m12 19-7-7 7-7"}],["path",{d:"M19 12H5"}]]];var Ve=["svg",p,[["path",{d:"M7 7h10v10"}],["path",{d:"M7 17 17 7"}]]];var Ne=["svg",p,[["path",{d:"M8 2v4"}],["path",{d:"M16 2v4"}],["rect",{width:"18",height:"18",x:"3",y:"4",rx:"2"}],["path",{d:"M3 10h18"}],["path",{d:"M8 14h.01"}],["path",{d:"M12 14h.01"}],["path",{d:"M16 14h.01"}],["path",{d:"M8 18h.01"}],["path",{d:"M12 18h.01"}],["path",{d:"M16 18h.01"}]]];var we=["svg",p,[["path",{d:"M20 6 9 17l-5-5"}]]];var Ge=["svg",p,[["path",{d:"m6 9 6 6 6-6"}]]];var Se=["svg",p,[["path",{d:"m9 18 6-6-6-6"}]]];var We=["svg",p,[["circle",{cx:"12",cy:"18",r:"3"}],["circle",{cx:"6",cy:"6",r:"3"}],["circle",{cx:"18",cy:"6",r:"3"}],["path",{d:"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"}],["path",{d:"M12 12v3"}]]];var Xe=["svg",p,[["path",{d:"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"}]]];var ye=["svg",p,[["path",{d:"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{d:"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]]];var Ae=["svg",p,[["path",{d:"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"}],["path",{d:"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"}]]];var je=["svg",p,[["path",{d:"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"}],["circle",{cx:"12",cy:"10",r:"3"}]]];var Ke=["svg",p,[["path",{d:"M8 3H5a2 2 0 0 0-2 2v3"}],["path",{d:"M21 8V5a2 2 0 0 0-2-2h-3"}],["path",{d:"M3 16v3a2 2 0 0 0 2 2h3"}],["path",{d:"M16 21h3a2 2 0 0 0 2-2v-3"}]]];var Je=["svg",p,[["path",{d:"M8 3v3a2 2 0 0 1-2 2H3"}],["path",{d:"M21 8h-3a2 2 0 0 1-2-2V3"}],["path",{d:"M3 16h3a2 2 0 0 1 2 2v3"}],["path",{d:"M16 21v-3a2 2 0 0 1 2-2h3"}]]];var Qe=["svg",p,[["path",{d:"M5 12h14"}]]];var Ze=["svg",p,[["path",{d:"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"}]]];var $e=["svg",p,[["rect",{x:"16",y:"16",width:"6",height:"6",rx:"1"}],["rect",{x:"2",y:"16",width:"6",height:"6",rx:"1"}],["rect",{x:"9",y:"2",width:"6",height:"6",rx:"1"}],["path",{d:"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"}],["path",{d:"M12 12V8"}]]];var Ye=["svg",p,[["rect",{width:"18",height:"18",x:"3",y:"3",rx:"2"}],["path",{d:"M15 3v18"}]]];var j=["svg",p,[["path",{d:"M5 12h14"}],["path",{d:"M12 5v14"}]]];var et=["svg",p,[["path",{d:"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"}],["path",{d:"M21 3v5h-5"}],["path",{d:"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"}],["path",{d:"M8 16H3v5"}]]];var tt=["svg",p,[["path",{d:"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{d:"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{d:"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{d:"M7 21H5a2 2 0 0 1-2-2v-2"}]]];var rt=["svg",p,[["circle",{cx:"11",cy:"11",r:"8"}],["path",{d:"m21 21-4.3-4.3"}]]];var at=["svg",p,[["circle",{cx:"12",cy:"12",r:"4"}],["path",{d:"M12 2v2"}],["path",{d:"M12 20v2"}],["path",{d:"m4.93 4.93 1.41 1.41"}],["path",{d:"m17.66 17.66 1.41 1.41"}],["path",{d:"M2 12h2"}],["path",{d:"M20 12h2"}],["path",{d:"m6.34 17.66-1.41 1.41"}],["path",{d:"m19.07 4.93-1.41 1.41"}]]];var ot=["svg",p,[["path",{d:"M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z"}],["path",{d:"M12 19v3"}]]];var ke=["svg",p,[["path",{d:"M2 21a8 8 0 0 1 13.292-6"}],["circle",{cx:"10",cy:"8",r:"5"}],["path",{d:"M19 16v6"}],["path",{d:"M22 19h-6"}]]];var st=["svg",p,[["path",{d:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{cx:"9",cy:"7",r:"4"}],["path",{d:"M22 21v-2a4 4 0 0 0-3-3.87"}],["path",{d:"M16 3.13a4 4 0 0 1 0 7.75"}]]];var K=["svg",p,[["path",{d:"M18 6 6 18"}],["path",{d:"m6 6 12 12"}]]];var A=o=>[o?.profile?.name_given,o?.profile?.name_surname].filter(e=>e&&!/^\.{3}$/.test(e)).join(" ")||o?.profile?.name_display||o?.gramps_id||"Unknown",se=o=>{let e=a=>a?.date?.match(/\b\d{4}\b/)?.[0],t=e(o.profile?.birth),r=e(o.profile?.death);return t&&r?t+" \u2013 "+r:t?"Born "+t:r?"Died "+r:""},R=o=>[o.father_handle,o.mother_handle].filter(Boolean),D=o=>(o.child_ref_list||[]).map(e=>e.ref),Ot=o=>[...new Set(o)];function ir(o,e){let t=new Map(o.map(s=>[s.handle,s])),r=new Map(o.map(s=>[s.handle,{up:[],down:[]}]));for(let s of e){for(let l of D(s))r.get(l)?.up.push(s);for(let l of R(s))r.get(l)?.down.push(s)}return{people:o,families:e,byId:t,links:r,relatives:s=>{let{up:l,down:i}=r.get(s),f=(u,b)=>Ot(u.flatMap(b)).filter(d=>d!==s&&t.has(d));return{Parents:f(l,R),Siblings:f(l,D),Partners:f(i,R),Children:f(i,D)}}}}function zt(o,e,t){let r=[e],a=new Map([[e,null]]);for(let s=0;s<r.length;s++){let l=r[s];if(l===t){let i=[],f=t;for(;f;)i.unshift({h:f,role:a.get(f)?.role||"Start"}),f=a.get(f)?.from;return i}for(let[i,f]of Object.entries(o.relatives(l)))for(let u of f)a.has(u)||(a.set(u,{from:l,role:{Parents:"Parent",Children:"Child",Siblings:"Sibling",Partners:"Partner"}[i]}),r.push(u))}return[]}async function J(o){let e=await o;if(!e||"error"in e)throw new Error(e?.error?.message||e?.error||"Gramps did not respond");return e.data}async function lt(o){let[e,t]=await Promise.all([J(o.apiGet("/api/people/?profile=self&keys=handle,gramps_id,gender,profile")),J(o.apiGet("/api/families/"))]);return ir(e,t)}function le(o,e,t){let{up:r,down:a}=o.links.get(e);return t==="Father"||t==="Mother"?r.filter(s=>!s[t.toLowerCase()+"_handle"]):t==="Sibling"?r:t==="Partner"?a.filter(s=>R(s).length===1):a}function dr(o,e,t,r,a){let s=r&&le(o,e,t).find(m=>m.handle===r);if(r&&!s)throw new Error("This family has changed. Refresh the tree.");if(!r&&["Father","Mother","Sibling"].includes(t)&&o.links.get(e).up.length)throw new Error("Choose an available parent family.");let l=s?structuredClone(s):{child_ref_list:[],type:"Unknown"};l._class="Family";let i=m=>l.child_ref_list.push({_class:"ChildRef",ref:m});s||(["Father","Mother","Sibling"].includes(t)?i(e):l[o.byId.get(e).gender===0?"mother_handle":"father_handle"]=e),t==="Partner"?l[l.father_handle?"mother_handle":"father_handle"]=a:t==="Father"||t==="Mother"?l[t.toLowerCase()+"_handle"]=a:i(a);let f=R(l),u=D(l);if(e===a||Ot([...f,...u]).length!==f.length+u.length)throw new Error("That person is already in this family.");let b=o.relatives(e);if(Object.values(b).flat().includes(a))throw new Error("These people are already directly related. Review their profiles first.");let d=new Set,c=[...u];for(;c.length;){let m=c.pop();if(f.includes(m))throw new Error("A person cannot be their own ancestor.");d.has(m)||(d.add(m),c.push(...(o.links.get(m)?.down||[]).flatMap(D)))}return l}var ur=()=>crypto.randomUUID().replaceAll("-","").slice(0,28);function pr({given:o,surname:e,gender:t}){return{_class:"Person",handle:ur(),gender:Number(t),primary_name:{_class:"Name",first_name:o.trim(),surname_list:e.trim()?[{_class:"Surname",surname:e.trim(),primary:!0}]:[]}}}async function It(o,e,t,r){let a=await lt(o),s=r.family;if(!a.byId.has(t)||r.existing&&!a.byId.has(r.existing))throw new Error("This person is no longer available. Refresh the tree.");if(s&&JSON.stringify(e.families.find(u=>u.handle===s))!==JSON.stringify(a.families.find(u=>u.handle===s)))throw new Error("Someone edited this family. Refresh and review it before saving.");let l=r.existing?null:pr(r),i=r.existing||l.handle,f=dr(a,t,r.role,s,i);if(r.role==="Partner"&&r.married&&(f.type="Married"),!s)await J(o.apiPost("/api/objects/",l?[l,f]:[f]));else{l&&await J(o.apiPost("/api/objects/",[l],{dbChanged:!1}));try{let u=await J(o.apiGet("/api/families/"+s));if(u.change!==f.change||JSON.stringify(R(u))!==JSON.stringify(R(f).filter(d=>d!==i))||JSON.stringify(D(u))!==JSON.stringify(D(f).filter(d=>d!==i)))throw new Error("Family changed. Refresh before linking.");let b={...u,_class:"Family",type:f.type,father_handle:f.father_handle,mother_handle:f.mother_handle,child_ref_list:f.child_ref_list};await J(o.apiPut("/api/families/"+s,b))}catch(u){throw l&&(u.created=i),u}}return i}var Pe=208,N=84,Vt=254,fe=166;function Nt(o,e,t,r){let a=[],s=[],l=[],i=new Map;function f(g,v,w){if(!o.byId.has(g)||i.has(g))return null;let n={h:g,x:0,y:v*fe,role:w};return i.set(g,n),a.push(n),n}function u(g,v,w){return g.map(n=>f(n,v,w)).filter(Boolean)}function b(g,v=0){g.forEach((w,n)=>w.x=v+(n-(g.length-1)/2)*Vt)}let d=f(e,0,"Focus"),c=o.relatives(e),m=t==="Family"?u(c.Siblings,0,"Sibling"):[],S=t==="Ancestors"?[]:u(c.Partners,0,"Partner"),B=Math.ceil(m.length/2),Q=S.length>1?[S[1]]:[];b([...m.slice(0,B),...Q,d,...S.filter((g,v)=>v!==1),...m.slice(B)]);let Z=[];function dt(g){let v=R(g).map(n=>i.get(n)).filter(Boolean),w=D(g).map(n=>i.get(n)).filter(Boolean);if(!v.length&&w.length>1){let n=w[0].y-N/2;for(let C of w)s.push(`M${C.x} ${n} v-23 H${w[0].x}`)}(v.length&&w.length||v.length===2)&&Z.push({p:v,c:w,f:g})}if(t!=="Descendants"){let g=[d];for(let v=1;v<=r;v++){let w=[];for(let n of g)for(let C of o.links.get(n.h).up){let M=u(R(C),-v,["","Parent","Grandparent","Great-grandparent"][v]||"Ancestor");M.length&&w.push({list:M,x:n.x}),dt(C)}if(g=w.flatMap(n=>n.list),v===1&&g.length)b(g,d.x+(m.reduce((n,C)=>n+C.x,0)-m.length*d.x)/(m.length+1));else{b(g,w.reduce((n,C)=>n+C.x,0)/(w.length||1));for(let n=v-1;n>=1;n--){let C=a.filter(y=>y.y===-n*fe),M=C.map(y=>{let _=o.relatives(y.h).Parents.map($=>i.get($)).filter($=>$&&$.y===y.y-fe);return _.length?_.reduce(($,_e)=>$+_e.x,0)/_.length:y.x});for(let y=1;y<M.length;y++)M[y]=Math.max(M[y],M[y-1]+Vt);C.forEach((y,_)=>y.x=M[_])}}}}if(t!=="Ancestors"){let g=[d];for(let v=1;v<=r;v++){let w=[];for(let n of g)for(let C of o.links.get(n.h).down){let M=R(C).map(_=>i.get(_)).filter(Boolean),y=u(D(C),v,["","Child","Grandchild","Great-grandchild"][v]||"Descendant");y.length&&w.push({kids:y,x:M.reduce((_,$)=>_+$.x,0)/M.length}),dt(C)}g=w.flatMap(n=>n.kids),b(g,w.reduce((n,C)=>n+C.x,0)/(w.length||1))}}for(let{p:g,c:v,f:w}of Z){let n=g[0],C=g[1],M=C&&n.y===C.y&&!a.some($=>$.y===n.y&&$.x>Math.min(n.x,C.x)&&$.x<Math.max(n.x,C.x)),y=C?(n.x+C.x)/2:n.x,_=M?n.y:n.y+N/2+(C?14:0);C&&C.y===n.y&&(s.push("M"+n.x+" "+n.y+" V"+_+" H"+C.x+" V"+n.y),M&&l.push({x:y,y:_,married:w.type==="Married"}));for(let $ of v){if($.y!==n.y+fe)continue;let _e=$.y-N/2,jt=n.y+fe/2,ie=Math.sign($.x-y),q=Math.min(11,Math.abs(y-$.x)/2);s.push(`M${y} ${_} V${jt-q} q0 ${q} ${ie*q} ${q} H${$.x-ie*q} q${ie*q} 0 ${ie*q} ${q} V${_e}`)}}let ut=a.map(g=>g.x),pt=a.map(g=>g.y);return{nodes:a,edges:s,couples:l,left:Math.min(...ut)-Pe/2,right:Math.max(...ut)+Pe/2,top:Math.min(...pt)-N/2,bottom:Math.max(...pt)+N/2}}var Gt=`:host {
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try Kinship for Gramps Web with a fictional family. Explore relationships, find a path and add relatives.">
+<title>Kinship · Interactive demo</title>
+<style>
+body{margin:0;background:#e8ede8}
+nav{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 16px;color:#e7f6ee;background:#163f36;font:13px system-ui,sans-serif}
+nav b{color:#ffe2ad;margin-right:8px}nav a{color:inherit;text-underline-offset:3px}
+kinship-tree{--height:calc(100dvh - 36px)}
+@media(max-width:520px){nav{padding:0 9px;font-size:11px}nav span{display:none}}
+</style>
+<body>
+<nav><div><b>Demo</b>Fictional family<span> · Edits reset on reload</span></div><a href="https://github.com/varunsudarshan/gramps-kinship">View on GitHub ↗</a></nav>
+<kinship-tree active></kinship-tree>
+<script type="module">var ue=globalThis,pe=ue.ShadowRoot&&(ue.ShadyCSS===void 0||ue.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,De=Symbol(),xt=new WeakMap,ee=class{constructor(e,t,a){if(this._$cssResult$=!0,a!==De)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=e,this.t=t}get styleSheet(){let e=this.o,t=this.t;if(pe&&e===void 0){let a=t!==void 0&&t.length===1;a&&(e=xt.get(t)),e===void 0&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),a&&xt.set(t,e))}return e}toString(){return this.cssText}},ne=r=>new ee(typeof r=="string"?r:r+"",void 0,De),Be=(r,...e)=>{let t=r.length===1?r[0]:e.reduce((a,o,s)=>a+(l=>{if(l._$cssResult$===!0)return l.cssText;if(typeof l=="number")return l;throw Error("Value passed to 'css' function must be a 'css' function result: "+l+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(o)+r[s+1],r[0]);return new ee(t,r,De)},ht=(r,e)=>{if(pe)r.adoptedStyleSheets=e.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(let t of e){let a=document.createElement("style"),o=ue.litNonce;o!==void 0&&a.setAttribute("nonce",o),a.textContent=t.cssText,r.appendChild(a)}},Te=pe?r=>r:r=>r instanceof CSSStyleSheet?(e=>{let t="";for(let a of e.cssRules)t+=a.cssText;return ne(t)})(r):r;var{is:Yt,defineProperty:ea,getOwnPropertyDescriptor:ta,getOwnPropertyNames:aa,getOwnPropertySymbols:ra,getPrototypeOf:oa}=Object,me=globalThis,ct=me.trustedTypes,sa=ct?ct.emptyScript:"",la=me.reactiveElementPolyfillSupport,te=(r,e)=>r,Fe={toAttribute(r,e){switch(e){case Boolean:r=r?sa:null;break;case Object:case Array:r=r==null?r:JSON.stringify(r)}return r},fromAttribute(r,e){let t=r;switch(e){case Boolean:t=r!==null;break;case Number:t=r===null?null:Number(r);break;case Object:case Array:try{t=JSON.parse(r)}catch{t=null}}return t}},bt=(r,e)=>!Yt(r,e),gt={attribute:!0,type:String,converter:Fe,reflect:!1,useDefault:!1,hasChanged:bt};Symbol.metadata??=Symbol("metadata"),me.litPropertyMetadata??=new WeakMap;var T=class extends HTMLElement{static addInitializer(e){this._$Ei(),(this.l??=[]).push(e)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(e,t=gt){if(t.state&&(t.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(e)&&((t=Object.create(t)).wrapped=!0),this.elementProperties.set(e,t),!t.noAccessor){let a=Symbol(),o=this.getPropertyDescriptor(e,a,t);o!==void 0&&ea(this.prototype,e,o)}}static getPropertyDescriptor(e,t,a){let{get:o,set:s}=ta(this.prototype,e)??{get(){return this[t]},set(l){this[t]=l}};return{get:o,set(l){let i=o?.call(this);s?.call(this,l),this.requestUpdate(e,i,a)},configurable:!0,enumerable:!0}}static getPropertyOptions(e){return this.elementProperties.get(e)??gt}static _$Ei(){if(this.hasOwnProperty(te("elementProperties")))return;let e=oa(this);e.finalize(),e.l!==void 0&&(this.l=[...e.l]),this.elementProperties=new Map(e.elementProperties)}static finalize(){if(this.hasOwnProperty(te("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(te("properties"))){let t=this.properties,a=[...aa(t),...ra(t)];for(let o of a)this.createProperty(o,t[o])}let e=this[Symbol.metadata];if(e!==null){let t=litPropertyMetadata.get(e);if(t!==void 0)for(let[a,o]of t)this.elementProperties.set(a,o)}this._$Eh=new Map;for(let[t,a]of this.elementProperties){let o=this._$Eu(t,a);o!==void 0&&this._$Eh.set(o,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(e){let t=[];if(Array.isArray(e)){let a=new Set(e.flat(1/0).reverse());for(let o of a)t.unshift(Te(o))}else e!==void 0&&t.push(Te(e));return t}static _$Eu(e,t){let a=t.attribute;return a===!1?void 0:typeof a=="string"?a:typeof e=="string"?e.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(e=>this.enableUpdating=e),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(e=>e(this))}addController(e){(this._$EO??=new Set).add(e),this.renderRoot!==void 0&&this.isConnected&&e.hostConnected?.()}removeController(e){this._$EO?.delete(e)}_$E_(){let e=new Map,t=this.constructor.elementProperties;for(let a of t.keys())this.hasOwnProperty(a)&&(e.set(a,this[a]),delete this[a]);e.size>0&&(this._$Ep=e)}createRenderRoot(){let e=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return ht(e,this.constructor.elementStyles),e}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(e=>e.hostConnected?.())}enableUpdating(e){}disconnectedCallback(){this._$EO?.forEach(e=>e.hostDisconnected?.())}attributeChangedCallback(e,t,a){this._$AK(e,a)}_$ET(e,t){let a=this.constructor.elementProperties.get(e),o=this.constructor._$Eu(e,a);if(o!==void 0&&a.reflect===!0){let s=(a.converter?.toAttribute!==void 0?a.converter:Fe).toAttribute(t,a.type);this._$Em=e,s==null?this.removeAttribute(o):this.setAttribute(o,s),this._$Em=null}}_$AK(e,t){let a=this.constructor,o=a._$Eh.get(e);if(o!==void 0&&this._$Em!==o){let s=a.getPropertyOptions(o),l=typeof s.converter=="function"?{fromAttribute:s.converter}:s.converter?.fromAttribute!==void 0?s.converter:Fe;this._$Em=o;let i=l.fromAttribute(t,s.type);this[o]=i??this._$Ej?.get(o)??i,this._$Em=null}}requestUpdate(e,t,a,o=!1,s){if(e!==void 0){let l=this.constructor;if(o===!1&&(s=this[e]),a??=l.getPropertyOptions(e),!((a.hasChanged??bt)(s,t)||a.useDefault&&a.reflect&&s===this._$Ej?.get(e)&&!this.hasAttribute(l._$Eu(e,a))))return;this.C(e,t,a)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(e,t,{useDefault:a,reflect:o,wrapped:s},l){a&&!(this._$Ej??=new Map).has(e)&&(this._$Ej.set(e,l??t??this[e]),s!==!0||l!==void 0)||(this._$AL.has(e)||(this.hasUpdated||a||(t=void 0),this._$AL.set(e,t)),o===!0&&this._$Em!==e&&(this._$Eq??=new Set).add(e))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}let e=this.scheduleUpdate();return e!=null&&await e,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(let[o,s]of this._$Ep)this[o]=s;this._$Ep=void 0}let a=this.constructor.elementProperties;if(a.size>0)for(let[o,s]of a){let{wrapped:l}=s,i=this[o];l!==!0||this._$AL.has(o)||i===void 0||this.C(o,void 0,s,i)}}let e=!1,t=this._$AL;try{e=this.shouldUpdate(t),e?(this.willUpdate(t),this._$EO?.forEach(a=>a.hostUpdate?.()),this.update(t)):this._$EM()}catch(a){throw e=!1,this._$EM(),a}e&&this._$AE(t)}willUpdate(e){}_$AE(e){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(e)),this.updated(e)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(e){return!0}update(e){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM()}updated(e){}firstUpdated(e){}};T.elementStyles=[],T.shadowRootOptions={mode:"open"},T[te("elementProperties")]=new Map,T[te("finalized")]=new Map,la?.({ReactiveElement:T}),(me.reactiveElementVersions??=[]).push("2.1.2");var Ee=globalThis,Ct=r=>r,xe=Ee.trustedTypes,vt=xe?xe.createPolicy("lit-html",{createHTML:r=>r}):void 0,qe="$lit$",F=`lit$${Math.random().toFixed(9).slice(2)}$`,Ue="?"+F,fa=`<${Ue}>`,z=document,re=()=>z.createComment(""),oe=r=>r===null||typeof r!="object"&&typeof r!="function",He=Array.isArray,kt=r=>He(r)||typeof r?.[Symbol.iterator]=="function",Le=`[ 	
+\f\r]`,ae=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,wt=/-->/g,St=/>/g,H=RegExp(`>|${Le}(?:([^\\s"'>=/]+)(${Le}*=${Le}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`,"g"),yt=/'/g,At=/"/g,Pt=/^(?:script|style|textarea|title)$/i,Oe=r=>(e,...t)=>({_$litType$:r,strings:e,values:t}),x=Oe(1),Mt=Oe(2),$a=Oe(3),L=Symbol.for("lit-noChange"),h=Symbol.for("lit-nothing"),$t=new WeakMap,O=z.createTreeWalker(z,129);function _t(r,e){if(!He(r)||!r.hasOwnProperty("raw"))throw Error("invalid template strings array");return vt!==void 0?vt.createHTML(e):e}var Rt=(r,e)=>{let t=r.length-1,a=[],o,s=e===2?"<svg>":e===3?"<math>":"",l=ae;for(let i=0;i<t;i++){let f=r[i],u,b,d=-1,c=0;for(;c<f.length&&(l.lastIndex=c,b=l.exec(f),b!==null);)c=l.lastIndex,l===ae?b[1]==="!--"?l=wt:b[1]!==void 0?l=St:b[2]!==void 0?(Pt.test(b[2])&&(o=RegExp("</"+b[2],"g")),l=H):b[3]!==void 0&&(l=H):l===H?b[0]===">"?(l=o??ae,d=-1):b[1]===void 0?d=-2:(d=l.lastIndex-b[2].length,u=b[1],l=b[3]===void 0?H:b[3]==='"'?At:yt):l===At||l===yt?l=H:l===wt||l===St?l=ae:(l=H,o=void 0);let m=l===H&&r[i+1].startsWith("/>")?" ":"";s+=l===ae?f+fa:d>=0?(a.push(u),f.slice(0,d)+qe+f.slice(d)+F+m):f+F+(d===-2?i:m)}return[_t(r,s+(r[t]||"<?>")+(e===2?"</svg>":e===3?"</math>":"")),a]},se=class r{constructor({strings:e,_$litType$:t},a){let o;this.parts=[];let s=0,l=0,i=e.length-1,f=this.parts,[u,b]=Rt(e,t);if(this.el=r.createElement(u,a),O.currentNode=this.el.content,t===2||t===3){let d=this.el.content.firstChild;d.replaceWith(...d.childNodes)}for(;(o=O.nextNode())!==null&&f.length<i;){if(o.nodeType===1){if(o.hasAttributes())for(let d of o.getAttributeNames())if(d.endsWith(qe)){let c=b[l++],m=o.getAttribute(d).split(F),S=/([.?@])?(.*)/.exec(c);f.push({type:1,index:s,name:S[2],strings:m,ctor:S[1]==="."?ce:S[1]==="?"?ge:S[1]==="@"?be:V}),o.removeAttribute(d)}else d.startsWith(F)&&(f.push({type:6,index:s}),o.removeAttribute(d));if(Pt.test(o.tagName)){let d=o.textContent.split(F),c=d.length-1;if(c>0){o.textContent=xe?xe.emptyScript:"";for(let m=0;m<c;m++)o.append(d[m],re()),O.nextNode(),f.push({type:2,index:++s});o.append(d[c],re())}}}else if(o.nodeType===8)if(o.data===Ue)f.push({type:2,index:s});else{let d=-1;for(;(d=o.data.indexOf(F,d+1))!==-1;)f.push({type:7,index:s}),d+=F.length-1}s++}}static createElement(e,t){let a=z.createElement("template");return a.innerHTML=e,a}};function I(r,e,t=r,a){if(e===L)return e;let o=a!==void 0?t._$Co?.[a]:t._$Cl,s=oe(e)?void 0:e._$litDirective$;return o?.constructor!==s&&(o?._$AO?.(!1),s===void 0?o=void 0:(o=new s(r),o._$AT(r,t,a)),a!==void 0?(t._$Co??=[])[a]=o:t._$Cl=o),o!==void 0&&(e=I(r,o._$AS(r,e.values),o,a)),e}var he=class{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){let{el:{content:t},parts:a}=this._$AD,o=(e?.creationScope??z).importNode(t,!0);O.currentNode=o;let s=O.nextNode(),l=0,i=0,f=a[0];for(;f!==void 0;){if(l===f.index){let u;f.type===2?u=new X(s,s.nextSibling,this,e):f.type===1?u=new f.ctor(s,f.name,f.strings,this,e):f.type===6&&(u=new Ce(s,this,e)),this._$AV.push(u),f=a[++i]}l!==f?.index&&(s=O.nextNode(),l++)}return O.currentNode=z,o}p(e){let t=0;for(let a of this._$AV)a!==void 0&&(a.strings!==void 0?(a._$AI(e,a,t),t+=a.strings.length-2):a._$AI(e[t])),t++}},X=class r{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,a,o){this.type=2,this._$AH=h,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=a,this.options=o,this._$Cv=o?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode,t=this._$AM;return t!==void 0&&e?.nodeType===11&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=I(this,e,t),oe(e)?e===h||e==null||e===""?(this._$AH!==h&&this._$AR(),this._$AH=h):e!==this._$AH&&e!==L&&this._(e):e._$litType$!==void 0?this.$(e):e.nodeType!==void 0?this.T(e):kt(e)?this.k(e):this._(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==h&&oe(this._$AH)?this._$AA.nextSibling.data=e:this.T(z.createTextNode(e)),this._$AH=e}$(e){let{values:t,_$litType$:a}=e,o=typeof a=="number"?this._$AC(e):(a.el===void 0&&(a.el=se.createElement(_t(a.h,a.h[0]),this.options)),a);if(this._$AH?._$AD===o)this._$AH.p(t);else{let s=new he(o,this),l=s.u(this.options);s.p(t),this.T(l),this._$AH=s}}_$AC(e){let t=$t.get(e.strings);return t===void 0&&$t.set(e.strings,t=new se(e)),t}k(e){He(this._$AH)||(this._$AH=[],this._$AR());let t=this._$AH,a,o=0;for(let s of e)o===t.length?t.push(a=new r(this.O(re()),this.O(re()),this,this.options)):a=t[o],a._$AI(s),o++;o<t.length&&(this._$AR(a&&a._$AB.nextSibling,o),t.length=o)}_$AR(e=this._$AA.nextSibling,t){for(this._$AP?.(!1,!0,t);e!==this._$AB;){let a=Ct(e).nextSibling;Ct(e).remove(),e=a}}setConnected(e){this._$AM===void 0&&(this._$Cv=e,this._$AP?.(e))}},V=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,a,o,s){this.type=1,this._$AH=h,this._$AN=void 0,this.element=e,this.name=t,this._$AM=o,this.options=s,a.length>2||a[0]!==""||a[1]!==""?(this._$AH=Array(a.length-1).fill(new String),this.strings=a):this._$AH=h}_$AI(e,t=this,a,o){let s=this.strings,l=!1;if(s===void 0)e=I(this,e,t,0),l=!oe(e)||e!==this._$AH&&e!==L,l&&(this._$AH=e);else{let i=e,f,u;for(e=s[0],f=0;f<s.length-1;f++)u=I(this,i[a+f],t,f),u===L&&(u=this._$AH[f]),l||=!oe(u)||u!==this._$AH[f],u===h?e=h:e!==h&&(e+=(u??"")+s[f+1]),this._$AH[f]=u}l&&!o&&this.j(e)}j(e){e===h?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??"")}},ce=class extends V{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===h?void 0:e}},ge=class extends V{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==h)}},be=class extends V{constructor(e,t,a,o,s){super(e,t,a,o,s),this.type=5}_$AI(e,t=this){if((e=I(this,e,t,0)??h)===L)return;let a=this._$AH,o=e===h&&a!==h||e.capture!==a.capture||e.once!==a.once||e.passive!==a.passive,s=e!==h&&(a===h||o);o&&this.element.removeEventListener(this.name,this,a),s&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}},Ce=class{constructor(e,t,a){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=a}get _$AU(){return this._$AM._$AU}_$AI(e){I(this,e)}},Dt={M:qe,P:F,A:Ue,C:1,L:Rt,R:he,D:kt,V:I,I:X,H:V,N:ge,U:be,B:ce,F:Ce},ia=Ee.litHtmlPolyfillSupport;ia?.(se,X),(Ee.litHtmlVersions??=[]).push("3.3.3");var Bt=(r,e,t)=>{let a=t?.renderBefore??e,o=a._$litPart$;if(o===void 0){let s=t?.renderBefore??null;a._$litPart$=o=new X(e.insertBefore(re(),s),s,void 0,t??{})}return o._$AI(r),o};var ze=globalThis,q=class extends T{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){let e=super.createRenderRoot();return this.renderOptions.renderBefore??=e.firstChild,e}update(e){let t=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(e),this._$Do=Bt(t,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return L}};q._$litElement$=!0,q.finalized=!0,ze.litElementHydrateSupport?.({LitElement:q});var da=ze.litElementPolyfillSupport;da?.({LitElement:q});(ze.litElementVersions??=[]).push("4.2.2");var Tt={ATTRIBUTE:1,CHILD:2,PROPERTY:3,BOOLEAN_ATTRIBUTE:4,EVENT:5,ELEMENT:6},Ft=r=>(...e)=>({_$litDirective$:r,values:e}),ve=class{constructor(e){}get _$AU(){return this._$AM._$AU}_$AT(e,t,a){this._$Ct=e,this._$AM=t,this._$Ci=a}_$AS(e,t){return this.update(e,t)}update(e,t){return this.render(...t)}};var{I:ua}=Dt,Lt=r=>r;var Et=()=>document.createComment(""),j=(r,e,t)=>{let a=r._$AA.parentNode,o=e===void 0?r._$AB:e._$AA;if(t===void 0){let s=a.insertBefore(Et(),o),l=a.insertBefore(Et(),o);t=new ua(s,l,r,r.options)}else{let s=t._$AB.nextSibling,l=t._$AM,i=l!==r;if(i){let f;t._$AQ?.(r),t._$AM=r,t._$AP!==void 0&&(f=r._$AU)!==l._$AU&&t._$AP(f)}if(s!==o||i){let f=t._$AA;for(;f!==s;){let u=Lt(f).nextSibling;Lt(a).insertBefore(f,o),f=u}}}return t},U=(r,e,t=r)=>(r._$AI(e,t),r),pa={},qt=(r,e=pa)=>r._$AH=e,Ut=r=>r._$AH,we=r=>{r._$AR(),r._$AA.remove()};var Ht=(r,e,t)=>{let a=new Map;for(let o=e;o<=t;o++)a.set(r[o],o);return a},Ot=Ft(class extends ve{constructor(r){if(super(r),r.type!==Tt.CHILD)throw Error("repeat() can only be used in text expressions")}dt(r,e,t){let a;t===void 0?t=e:e!==void 0&&(a=e);let o=[],s=[],l=0;for(let i of r)o[l]=a?a(i,l):l,s[l]=t(i,l),l++;return{values:s,keys:o}}render(r,e,t){return this.dt(r,e,t).values}update(r,[e,t,a]){let o=Ut(r),{values:s,keys:l}=this.dt(e,t,a);if(!Array.isArray(o))return this.ut=l,s;let i=this.ut??=[],f=[],u,b,d=0,c=o.length-1,m=0,S=s.length-1;for(;d<=c&&m<=S;)if(o[d]===null)d++;else if(o[c]===null)c--;else if(i[d]===l[m])f[m]=U(o[d],s[m]),d++,m++;else if(i[c]===l[S])f[S]=U(o[c],s[S]),c--,S--;else if(i[d]===l[S])f[S]=U(o[d],s[S]),j(r,f[S+1],o[d]),d++,S--;else if(i[c]===l[m])f[m]=U(o[c],s[m]),j(r,o[d],o[c]),c--,m++;else if(u===void 0&&(u=Ht(l,m,S),b=Ht(i,d,c)),u.has(i[d]))if(u.has(i[c])){let D=b.get(l[m]),Z=D!==void 0?o[D]:null;if(Z===null){let Y=j(r,o[d]);U(Y,s[m]),f[m]=Y}else f[m]=U(Z,s[m]),j(r,o[d],Z),o[D]=null;m++}else we(o[c]),c--;else we(o[d]),d++;for(;m<=S;){let D=j(r,f[S+1]);U(D,s[m]),f[m++]=D}for(;d<=c;){let D=o[d++];D!==null&&we(D)}return this.ut=l,qt(r,f),L}});var zt=(r,e,t=[])=>{let a=document.createElementNS("http://www.w3.org/2000/svg",r);return Object.keys(e).forEach(o=>{a.setAttribute(o,String(e[o]))}),t.length&&t.forEach(o=>{let s=zt(...o);a.appendChild(s)}),a},Ie=([r,e,t])=>zt(r,e,t);var p={xmlns:"http://www.w3.org/2000/svg",width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"};var Ve=["svg",p,[["path",{d:"m12 19-7-7 7-7"}],["path",{d:"M19 12H5"}]]];var Ne=["svg",p,[["path",{d:"M7 7h10v10"}],["path",{d:"M7 17 17 7"}]]];var Ge=["svg",p,[["path",{d:"M8 2v4"}],["path",{d:"M16 2v4"}],["rect",{width:"18",height:"18",x:"3",y:"4",rx:"2"}],["path",{d:"M3 10h18"}],["path",{d:"M8 14h.01"}],["path",{d:"M12 14h.01"}],["path",{d:"M16 14h.01"}],["path",{d:"M8 18h.01"}],["path",{d:"M12 18h.01"}],["path",{d:"M16 18h.01"}]]];var Se=["svg",p,[["path",{d:"M20 6 9 17l-5-5"}]]];var We=["svg",p,[["path",{d:"m6 9 6 6 6-6"}]]];var ye=["svg",p,[["path",{d:"m9 18 6-6-6-6"}]]];var Xe=["svg",p,[["circle",{cx:"12",cy:"18",r:"3"}],["circle",{cx:"6",cy:"6",r:"3"}],["circle",{cx:"18",cy:"6",r:"3"}],["path",{d:"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"}],["path",{d:"M12 12v3"}]]];var je=["svg",p,[["path",{d:"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"}]]];var Ae=["svg",p,[["path",{d:"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{d:"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]]];var $e=["svg",p,[["path",{d:"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"}],["path",{d:"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"}]]];var Ke=["svg",p,[["path",{d:"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"}],["circle",{cx:"12",cy:"10",r:"3"}]]];var Je=["svg",p,[["path",{d:"M8 3H5a2 2 0 0 0-2 2v3"}],["path",{d:"M21 8V5a2 2 0 0 0-2-2h-3"}],["path",{d:"M3 16v3a2 2 0 0 0 2 2h3"}],["path",{d:"M16 21h3a2 2 0 0 0 2-2v-3"}]]];var Qe=["svg",p,[["path",{d:"M8 3v3a2 2 0 0 1-2 2H3"}],["path",{d:"M21 8h-3a2 2 0 0 1-2-2V3"}],["path",{d:"M3 16h3a2 2 0 0 1 2 2v3"}],["path",{d:"M16 21v-3a2 2 0 0 1 2-2h3"}]]];var Ze=["svg",p,[["path",{d:"M5 12h14"}]]];var Ye=["svg",p,[["path",{d:"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"}]]];var ke=["svg",p,[["rect",{x:"16",y:"16",width:"6",height:"6",rx:"1"}],["rect",{x:"2",y:"16",width:"6",height:"6",rx:"1"}],["rect",{x:"9",y:"2",width:"6",height:"6",rx:"1"}],["path",{d:"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"}],["path",{d:"M12 12V8"}]]];var et=["svg",p,[["rect",{width:"18",height:"18",x:"3",y:"3",rx:"2"}],["path",{d:"M15 3v18"}]]];var K=["svg",p,[["path",{d:"M5 12h14"}],["path",{d:"M12 5v14"}]]];var tt=["svg",p,[["path",{d:"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"}],["path",{d:"M21 3v5h-5"}],["path",{d:"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"}],["path",{d:"M8 16H3v5"}]]];var at=["svg",p,[["path",{d:"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{d:"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{d:"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{d:"M7 21H5a2 2 0 0 1-2-2v-2"}]]];var rt=["svg",p,[["circle",{cx:"11",cy:"11",r:"8"}],["path",{d:"m21 21-4.3-4.3"}]]];var ot=["svg",p,[["circle",{cx:"12",cy:"12",r:"4"}],["path",{d:"M12 2v2"}],["path",{d:"M12 20v2"}],["path",{d:"m4.93 4.93 1.41 1.41"}],["path",{d:"m17.66 17.66 1.41 1.41"}],["path",{d:"M2 12h2"}],["path",{d:"M20 12h2"}],["path",{d:"m6.34 17.66-1.41 1.41"}],["path",{d:"m19.07 4.93-1.41 1.41"}]]];var st=["svg",p,[["path",{d:"M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z"}],["path",{d:"M12 19v3"}]]];var Pe=["svg",p,[["path",{d:"M2 21a8 8 0 0 1 13.292-6"}],["circle",{cx:"10",cy:"8",r:"5"}],["path",{d:"M19 16v6"}],["path",{d:"M22 19h-6"}]]];var lt=["svg",p,[["path",{d:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{cx:"9",cy:"7",r:"4"}],["path",{d:"M22 21v-2a4 4 0 0 0-3-3.87"}],["path",{d:"M16 3.13a4 4 0 0 1 0 7.75"}]]];var J=["svg",p,[["path",{d:"M18 6 6 18"}],["path",{d:"m6 6 12 12"}]]];var A=r=>[r?.profile?.name_given,r?.profile?.name_surname].filter(e=>e&&!/^\.{3}$/.test(e)).join(" ")||r?.profile?.name_display||r?.gramps_id||"Unknown",le=r=>{let e=o=>o?.date?.match(/\b\d{4}\b/)?.[0],t=e(r.profile?.birth),a=e(r.profile?.death);return t&&a?t+" \u2013 "+a:t?"Born "+t:a?"Died "+a:""},R=r=>[r.father_handle,r.mother_handle].filter(Boolean),B=r=>(r.child_ref_list||[]).map(e=>e.ref),It=r=>[...new Set(r)];function na(r,e){let t=new Map(r.map(s=>[s.handle,s])),a=new Map(r.map(s=>[s.handle,{up:[],down:[]}]));for(let s of e){for(let l of B(s))a.get(l)?.up.push(s);for(let l of R(s))a.get(l)?.down.push(s)}return{people:r,families:e,byId:t,links:a,relatives:s=>{let{up:l,down:i}=a.get(s),f=(u,b)=>It(u.flatMap(b)).filter(d=>d!==s&&t.has(d));return{Parents:f(l,R),Siblings:f(l,B),Partners:f(i,R),Children:f(i,B)}}}}function Vt(r,e,t){let a=[e],o=new Map([[e,null]]);for(let s=0;s<a.length;s++){let l=a[s];if(l===t){let i=[],f=t;for(;f;)i.unshift({h:f,role:o.get(f)?.role||"Start"}),f=o.get(f)?.from;return i}for(let[i,f]of Object.entries(r.relatives(l)))for(let u of f)o.has(u)||(o.set(u,{from:l,role:{Parents:"Parent",Children:"Child",Siblings:"Sibling",Partners:"Partner"}[i]}),a.push(u))}return[]}async function Q(r){let e=await r;if(!e||"error"in e)throw new Error(e?.error?.message||e?.error||"Gramps did not respond");return e.data}async function ft(r){let[e,t]=await Promise.all([Q(r.apiGet("/api/people/?profile=self&keys=handle,gramps_id,gender,profile")),Q(r.apiGet("/api/families/"))]);return na(e,t)}function fe(r,e,t){let{up:a,down:o}=r.links.get(e);return t==="Father"||t==="Mother"?a.filter(s=>!s[t.toLowerCase()+"_handle"]):t==="Sibling"?a:t==="Partner"?o.filter(s=>R(s).length===1):o}function ma(r,e,t,a,o){let s=a&&fe(r,e,t).find(m=>m.handle===a);if(a&&!s)throw new Error("This family has changed. Refresh the tree.");if(!a&&["Father","Mother","Sibling"].includes(t)&&r.links.get(e).up.length)throw new Error("Choose an available parent family.");let l=s?structuredClone(s):{child_ref_list:[],type:"Unknown"};l._class="Family";let i=m=>l.child_ref_list.push({_class:"ChildRef",ref:m});s||(["Father","Mother","Sibling"].includes(t)?i(e):l[r.byId.get(e).gender===0?"mother_handle":"father_handle"]=e),t==="Partner"?l[l.father_handle?"mother_handle":"father_handle"]=o:t==="Father"||t==="Mother"?l[t.toLowerCase()+"_handle"]=o:i(o);let f=R(l),u=B(l);if(e===o||It([...f,...u]).length!==f.length+u.length)throw new Error("That person is already in this family.");let b=r.relatives(e);if(Object.values(b).flat().includes(o))throw new Error("These people are already directly related. Review their profiles first.");let d=new Set,c=[...u];for(;c.length;){let m=c.pop();if(f.includes(m))throw new Error("A person cannot be their own ancestor.");d.has(m)||(d.add(m),c.push(...(r.links.get(m)?.down||[]).flatMap(B)))}return l}var xa=()=>crypto.randomUUID().replaceAll("-","").slice(0,28);function ha({given:r,surname:e,gender:t}){return{_class:"Person",handle:xa(),gender:Number(t),primary_name:{_class:"Name",first_name:r.trim(),surname_list:e.trim()?[{_class:"Surname",surname:e.trim(),primary:!0}]:[]}}}async function Nt(r,e,t,a){let o=await ft(r),s=a.family;if(!o.byId.has(t)||a.existing&&!o.byId.has(a.existing))throw new Error("This person is no longer available. Refresh the tree.");if(s&&JSON.stringify(e.families.find(u=>u.handle===s))!==JSON.stringify(o.families.find(u=>u.handle===s)))throw new Error("Someone edited this family. Refresh and review it before saving.");let l=a.existing?null:ha(a),i=a.existing||l.handle,f=ma(o,t,a.role,s,i);if(a.role==="Partner"&&a.married&&(f.type="Married"),!s)await Q(r.apiPost("/api/objects/",l?[l,f]:[f]));else{l&&await Q(r.apiPost("/api/objects/",[l],{dbChanged:!1}));try{let u=await Q(r.apiGet("/api/families/"+s));if(u.change!==f.change||JSON.stringify(R(u))!==JSON.stringify(R(f).filter(d=>d!==i))||JSON.stringify(B(u))!==JSON.stringify(B(f).filter(d=>d!==i)))throw new Error("Family changed. Refresh before linking.");let b={...u,_class:"Family",type:f.type,father_handle:f.father_handle,mother_handle:f.mother_handle,child_ref_list:f.child_ref_list};await Q(r.apiPut("/api/families/"+s,b))}catch(u){throw l&&(u.created=i),u}}return i}var Me=208,N=84,Gt=254,ie=166;function Wt(r,e,t,a){let o=[],s=[],l=[],i=new Map;function f(g,v,w){if(!r.byId.has(g)||i.has(g))return null;let n={h:g,x:0,y:v*ie,role:w};return i.set(g,n),o.push(n),n}function u(g,v,w){return g.map(n=>f(n,v,w)).filter(Boolean)}function b(g,v=0){g.forEach((w,n)=>w.x=v+(n-(g.length-1)/2)*Gt)}let d=f(e,0,"Focus"),c=r.relatives(e),m=t==="Family"?u(c.Siblings,0,"Sibling"):[],S=t==="Ancestors"?[]:u(c.Partners,0,"Partner"),D=Math.ceil(m.length/2),Z=S.length>1?[S[1]]:[];b([...m.slice(0,D),...Z,d,...S.filter((g,v)=>v!==1),...m.slice(D)]);let Y=[];function pt(g){let v=R(g).map(n=>i.get(n)).filter(Boolean),w=B(g).map(n=>i.get(n)).filter(Boolean);if(!v.length&&w.length>1){let n=w[0].y-N/2;for(let C of w)s.push(`M${C.x} ${n} v-23 H${w[0].x}`)}(v.length&&w.length||v.length===2)&&Y.push({p:v,c:w,f:g})}if(t!=="Descendants"){let g=[d];for(let v=1;v<=a;v++){let w=[];for(let n of g)for(let C of r.links.get(n.h).up){let M=u(R(C),-v,["","Parent","Grandparent","Great-grandparent"][v]||"Ancestor");M.length&&w.push({list:M,x:n.x}),pt(C)}if(g=w.flatMap(n=>n.list),v===1&&g.length)b(g,d.x+(m.reduce((n,C)=>n+C.x,0)-m.length*d.x)/(m.length+1));else{b(g,w.reduce((n,C)=>n+C.x,0)/(w.length||1));for(let n=v-1;n>=1;n--){let C=o.filter(y=>y.y===-n*ie),M=C.map(y=>{let _=r.relatives(y.h).Parents.map($=>i.get($)).filter($=>$&&$.y===y.y-ie);return _.length?_.reduce(($,Re)=>$+Re.x,0)/_.length:y.x});for(let y=1;y<M.length;y++)M[y]=Math.max(M[y],M[y-1]+Gt);C.forEach((y,_)=>y.x=M[_])}}}}if(t!=="Ancestors"){let g=[d];for(let v=1;v<=a;v++){let w=[];for(let n of g)for(let C of r.links.get(n.h).down){let M=R(C).map(_=>i.get(_)).filter(Boolean),y=u(B(C),v,["","Child","Grandchild","Great-grandchild"][v]||"Descendant");y.length&&w.push({kids:y,x:M.reduce((_,$)=>_+$.x,0)/M.length}),pt(C)}g=w.flatMap(n=>n.kids),b(g,w.reduce((n,C)=>n+C.x,0)/(w.length||1))}}for(let{p:g,c:v,f:w}of Y){let n=g[0],C=g[1],M=C&&n.y===C.y&&!o.some($=>$.y===n.y&&$.x>Math.min(n.x,C.x)&&$.x<Math.max(n.x,C.x)),y=C?(n.x+C.x)/2:n.x,_=M?n.y:n.y+N/2+(C?14:0);C&&C.y===n.y&&(s.push("M"+n.x+" "+n.y+" V"+_+" H"+C.x+" V"+n.y),M&&l.push({x:y,y:_,married:w.type==="Married"}));for(let $ of v){if($.y!==n.y+ie)continue;let Re=$.y-N/2,Zt=n.y+ie/2,de=Math.sign($.x-y),E=Math.min(11,Math.abs(y-$.x)/2);s.push(`M${y} ${_} V${Zt-E} q0 ${E} ${de*E} ${E} H${$.x-de*E} q${de*E} 0 ${de*E} ${E} V${Re}`)}}let nt=o.map(g=>g.x),mt=o.map(g=>g.y);return{nodes:o,edges:s,couples:l,left:Math.min(...nt)-Me/2,right:Math.max(...nt)+Me/2,top:Math.min(...mt)-N/2,bottom:Math.max(...mt)+N/2}}var Xt=`:host {
   display: block;
   container-type: inline-size;
   --height: calc(100dvh - 115px);
@@ -836,26 +852,26 @@ dialog select {
   object-fit: cover;
   z-index: -1;
 }
-`;var Wt='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 145">%0A<defs>%0A <linearGradient id="sky" x2=".1" y2="1"><stop stop-color="%23bfdad2"/><stop offset=".82" stop-color="%23f9e6b9"/></linearGradient>%0A <g id="tree"><path d="M0 0l-6 18 3-1-6 12 4-1-7 14 5-1-8 14 13-3v9h4v-9l13 3-8-14 5 1-7-14 4 1-6-12 3 1z"/></g>%0A</defs>%0A<rect width="400" height="145" fill="url(%23sky)"/>%0A<circle cx="265" cy="55" r="28" fill="%23fff6cf"/>%0A<path fill="%23afc4ad" d="M0 66Q27 36 54 47L161 82Q193 78 213 68T269 72Q318 41 369 56L400 50V145H0"/>%0A<path fill="%2387ad99" d="M0 33Q46 45 76 65T160 91Q226 101 257 85T400 47V145H0"/>%0A<path fill="%23538b7d" d="M0 58Q43 84 83 80T190 107Q298 95 333 75T400 65V145H0"/>%0A<path fill="%23366d62" d="M0 78Q110 79 204 126Q288 78 400 89V145H0"/>%0A<g fill="%2324554d">%0A<use href="%23tree" transform="translate(0 82.875) scale(0.625)"/><use href="%23tree" transform="translate(8 84.98508676130737) scale(0.600175449866972)"/><use href="%23tree" transform="translate(16 86.01297616882547) scale(0.5880826333079356)"/><use href="%23tree" transform="translate(24 86.2644761564129) scale(0.5851238099245542)"/><use href="%23tree" transform="translate(32 86.03603221230077) scale(0.5878113857376379)"/><use href="%23tree" transform="translate(40 85.60094167763555) scale(0.59293009791017)"/><use href="%23tree" transform="translate(48 85.1979762536503) scale(0.5976708676041143)"/><use href="%23tree" transform="translate(56 85.02281586154294) scale(0.5997315780994947)"/><use href="%23tree" transform="translate(64 85.22252821423254) scale(0.5973820210090289)"/><use href="%23tree" transform="translate(72 85.89315637417502) scale(0.5894922779508822)"/><use href="%23tree" transform="translate(80 87.08030991989735) scale(0.5755257656482665)"/><use href="%23tree" transform="translate(88 88.78250229375121) scale(0.5554999730146917)"/><use href="%23tree" transform="translate(96 90.95684467888061) scale(0.5299194743661104)"/><use href="%23tree" transform="translate(104 93.52660130934063) scale(0.49968704341952186)"/><use href="%23tree" transform="translate(112 96.3900368826854) scale(0.46599956608605425)"/><use href="%23tree" transform="translate(120 99.42994644322854) scale(0.43023592419731127)"/><use href="%23tree" transform="translate(128 102.52325266320628) scale(0.3938440863152203)"/><use href="%23tree" transform="translate(136 105.5500839930398) scale(0.3582343059642376)"/><use href="%23tree" transform="translate(144 108.40180708665797) scale(0.3246846225099062)"/><use href="%23tree" transform="translate(152 110.9875740855758) scale(0.29426383428734343)"/><use href="%23tree" transform="translate(160 113.2390543024155) scale(0.2677758317362882)"/><use href="%23tree" transform="translate(168 115.11314410007414) scale(0.24572771646971603)"/><use href="%23tree" transform="translate(176 116.59258116327692) scale(0.2283225745496834)"/><use href="%23tree" transform="translate(184 117.68452245144215) scale(0.21547620645362184)"/><use href="%23tree" transform="translate(192 118.41727153570078) scale(0.20685562899175552)"/><use href="%23tree" transform="translate(200 118.83545384717526) scale(0.20193583709205576)"/><use href="%23tree" transform="translate(208 118.99403149430383) scale(0.20007021771407263)"/><use href="%23tree" transform="translate(216 118.951617753658) scale(0.20056920289814115)"/><use href="%23tree" transform="translate(224 118.76359147300056) scale(0.20278127678822874)"/><use href="%23tree" transform="translate(232 118.47552136043045) scale(0.2061703369361123)"/><use href="%23tree" transform="translate(240 118.1173890257942) scale(0.21038365852006832)"/><use href="%23tree" transform="translate(248 117.69904890919643) scale(0.2153053069506302)"/><use href="%23tree" transform="translate(256 117.20728569433483) scale(0.22109075653723725)"/><use href="%23tree" transform="translate(264 116.60472973435935) scale(0.22817965018400752)"/><use href="%23tree" transform="translate(272 115.83077392574766) scale(0.23728501263826277)"/><use href="%23tree" transform="translate(280 114.80450782015677) scale(0.24935873152756743)"/><use href="%23tree" transform="translate(288 113.42955366328773) scale(0.2655346627848502)"/><use href="%23tree" transform="translate(296 111.60056185798075) scale(0.28705221343552056)"/><use href="%23tree" transform="translate(304 109.21100731853649) scale(0.3151646197819237)"/><use href="%23tree" transform="translate(312 106.16183007895398) scale(0.35103729318877663)"/><use href="%23tree" transform="translate(320 102.37038925992631) scale(0.3956424792949846)"/><use href="%23tree" transform="translate(328 97.77915384736286) scale(0.44965701356043686)"/><use href="%23tree" transform="translate(336 92.36354002346434) scale(0.5133701173710077)"/><use href="%23tree" transform="translate(344 86.1383247334997) scale(0.5866079443117682)"/><use href="%23tree" transform="translate(352 79.16211874132861) scale(0.6686809559843692)"/><use href="%23tree" transform="translate(360 71.53946782440339) scale(0.7583592020658425)"/><use href="%23tree" transform="translate(368 63.42026446361133) scale(0.8538792416045726)"/><use href="%23tree" transform="translate(376 54.99628929211529) scale(0.9529848318574672)"/><use href="%23tree" transform="translate(384 46.494855215289306) scale(1.0530017033495376)"/><use href="%23tree" transform="translate(392 38.169689964801535) scale(1.1509448239435114)"/><use href="%23tree" transform="translate(400 30.289356646570155) scale(1.2436546276874099)"/><use href="%23tree" transform="translate(408 23.123667999365722) scale(1.3279568470662857)"/><use href="%23tree" transform="translate(416 16.928690103186185) scale(1.4008389399625154)"/>%0A<path d="M0 89Q140 117 220 129Q335 92 400 98V145H0"/></g>%0A<path fill="none" stroke="%23496f63" stroke-width="1.5" stroke-linecap="round" d="M140 39q6-3 10 3 3-7 10-7M170 26q4 0 6 4 1-6 6-7M185 46q5-2 9 3 3-6 9-7"/>%0A</svg>%0A';var k=(o,e=18)=>{let t=ze(o);return t.setAttribute("width",e),t.setAttribute("height",e),t.setAttribute("aria-hidden","true"),t},P=(o,e,t,r=!1)=>x`<button
+`;var jt='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 145">%0A<defs>%0A <linearGradient id="sky" x2=".1" y2="1"><stop stop-color="%23bfdad2"/><stop offset=".82" stop-color="%23f9e6b9"/></linearGradient>%0A <g id="tree"><path d="M0 0l-6 18 3-1-6 12 4-1-7 14 5-1-8 14 13-3v9h4v-9l13 3-8-14 5 1-7-14 4 1-6-12 3 1z"/></g>%0A</defs>%0A<rect width="400" height="145" fill="url(%23sky)"/>%0A<circle cx="265" cy="55" r="28" fill="%23fff6cf"/>%0A<path fill="%23afc4ad" d="M0 66Q27 36 54 47L161 82Q193 78 213 68T269 72Q318 41 369 56L400 50V145H0"/>%0A<path fill="%2387ad99" d="M0 33Q46 45 76 65T160 91Q226 101 257 85T400 47V145H0"/>%0A<path fill="%23538b7d" d="M0 58Q43 84 83 80T190 107Q298 95 333 75T400 65V145H0"/>%0A<path fill="%23366d62" d="M0 78Q110 79 204 126Q288 78 400 89V145H0"/>%0A<g fill="%2324554d">%0A<use href="%23tree" transform="translate(0 82.875) scale(0.625)"/><use href="%23tree" transform="translate(8 84.98508676130737) scale(0.600175449866972)"/><use href="%23tree" transform="translate(16 86.01297616882547) scale(0.5880826333079356)"/><use href="%23tree" transform="translate(24 86.2644761564129) scale(0.5851238099245542)"/><use href="%23tree" transform="translate(32 86.03603221230077) scale(0.5878113857376379)"/><use href="%23tree" transform="translate(40 85.60094167763555) scale(0.59293009791017)"/><use href="%23tree" transform="translate(48 85.1979762536503) scale(0.5976708676041143)"/><use href="%23tree" transform="translate(56 85.02281586154294) scale(0.5997315780994947)"/><use href="%23tree" transform="translate(64 85.22252821423254) scale(0.5973820210090289)"/><use href="%23tree" transform="translate(72 85.89315637417502) scale(0.5894922779508822)"/><use href="%23tree" transform="translate(80 87.08030991989735) scale(0.5755257656482665)"/><use href="%23tree" transform="translate(88 88.78250229375121) scale(0.5554999730146917)"/><use href="%23tree" transform="translate(96 90.95684467888061) scale(0.5299194743661104)"/><use href="%23tree" transform="translate(104 93.52660130934063) scale(0.49968704341952186)"/><use href="%23tree" transform="translate(112 96.3900368826854) scale(0.46599956608605425)"/><use href="%23tree" transform="translate(120 99.42994644322854) scale(0.43023592419731127)"/><use href="%23tree" transform="translate(128 102.52325266320628) scale(0.3938440863152203)"/><use href="%23tree" transform="translate(136 105.5500839930398) scale(0.3582343059642376)"/><use href="%23tree" transform="translate(144 108.40180708665797) scale(0.3246846225099062)"/><use href="%23tree" transform="translate(152 110.9875740855758) scale(0.29426383428734343)"/><use href="%23tree" transform="translate(160 113.2390543024155) scale(0.2677758317362882)"/><use href="%23tree" transform="translate(168 115.11314410007414) scale(0.24572771646971603)"/><use href="%23tree" transform="translate(176 116.59258116327692) scale(0.2283225745496834)"/><use href="%23tree" transform="translate(184 117.68452245144215) scale(0.21547620645362184)"/><use href="%23tree" transform="translate(192 118.41727153570078) scale(0.20685562899175552)"/><use href="%23tree" transform="translate(200 118.83545384717526) scale(0.20193583709205576)"/><use href="%23tree" transform="translate(208 118.99403149430383) scale(0.20007021771407263)"/><use href="%23tree" transform="translate(216 118.951617753658) scale(0.20056920289814115)"/><use href="%23tree" transform="translate(224 118.76359147300056) scale(0.20278127678822874)"/><use href="%23tree" transform="translate(232 118.47552136043045) scale(0.2061703369361123)"/><use href="%23tree" transform="translate(240 118.1173890257942) scale(0.21038365852006832)"/><use href="%23tree" transform="translate(248 117.69904890919643) scale(0.2153053069506302)"/><use href="%23tree" transform="translate(256 117.20728569433483) scale(0.22109075653723725)"/><use href="%23tree" transform="translate(264 116.60472973435935) scale(0.22817965018400752)"/><use href="%23tree" transform="translate(272 115.83077392574766) scale(0.23728501263826277)"/><use href="%23tree" transform="translate(280 114.80450782015677) scale(0.24935873152756743)"/><use href="%23tree" transform="translate(288 113.42955366328773) scale(0.2655346627848502)"/><use href="%23tree" transform="translate(296 111.60056185798075) scale(0.28705221343552056)"/><use href="%23tree" transform="translate(304 109.21100731853649) scale(0.3151646197819237)"/><use href="%23tree" transform="translate(312 106.16183007895398) scale(0.35103729318877663)"/><use href="%23tree" transform="translate(320 102.37038925992631) scale(0.3956424792949846)"/><use href="%23tree" transform="translate(328 97.77915384736286) scale(0.44965701356043686)"/><use href="%23tree" transform="translate(336 92.36354002346434) scale(0.5133701173710077)"/><use href="%23tree" transform="translate(344 86.1383247334997) scale(0.5866079443117682)"/><use href="%23tree" transform="translate(352 79.16211874132861) scale(0.6686809559843692)"/><use href="%23tree" transform="translate(360 71.53946782440339) scale(0.7583592020658425)"/><use href="%23tree" transform="translate(368 63.42026446361133) scale(0.8538792416045726)"/><use href="%23tree" transform="translate(376 54.99628929211529) scale(0.9529848318574672)"/><use href="%23tree" transform="translate(384 46.494855215289306) scale(1.0530017033495376)"/><use href="%23tree" transform="translate(392 38.169689964801535) scale(1.1509448239435114)"/><use href="%23tree" transform="translate(400 30.289356646570155) scale(1.2436546276874099)"/><use href="%23tree" transform="translate(408 23.123667999365722) scale(1.3279568470662857)"/><use href="%23tree" transform="translate(416 16.928690103186185) scale(1.4008389399625154)"/>%0A<path d="M0 89Q140 117 220 129Q335 92 400 98V145H0"/></g>%0A<path fill="none" stroke="%23496f63" stroke-width="1.5" stroke-linecap="round" d="M140 39q6-3 10 3 3-7 10-7M170 26q4 0 6 4 1-6 6-7M185 46q5-2 9 3 3-6 9-7"/>%0A</svg>%0A';var k=(r,e=18)=>{let t=Ie(r);return t.setAttribute("width",e),t.setAttribute("height",e),t.setAttribute("aria-hidden","true"),t},P=(r,e,t,a=!1)=>x`<button
     type="button"
     class="tool"
     title=${e}
     aria-label=${e}
     @click=${t}
-    ?disabled=${r}
+    ?disabled=${a}
   >
-    ${k(o)}
-  </button>`,xr=["Child","Partner","Sibling","Mother","Father"],hr={Parents:"Mother",Children:"Child",Partners:"Partner",Siblings:"Sibling"},cr=o=>A(o).split(/\s+/).filter((e,t,r)=>t===0||t===r.length-1).map(e=>Array.from(e)[0]).join("").toUpperCase(),G=(o,e="")=>x`<span
-    class="avatar ${e} c${[...A(o)].reduce((t,r)=>t+r.codePointAt(0),0)%6}"
-    >${cr(o)}</span
-  >`,Me=o=>o.toLowerCase().trim().replaceAll(/\s+/g," "),Xt=o=>[se(o),o.gramps_id].filter(Boolean).join(" \xB7 "),ft=(o,e,t)=>!["Mother","Father"].includes(t)||!o.links.get(e).up.length||le(o,e,t).length>0,it=class extends E{static properties={appState:{attribute:!1},active:{type:Boolean},dark:{state:!0},panel:{state:!0},wide:{state:!0},query:{state:!0},d:{state:!0},busy:{state:!0},error:{state:!0},toast:{state:!0},mobile:{state:!0}};static styles=Be`
-    ${pe(Gt)}
-  `;constructor(){super(),this.mode="Family",this.depth=2,this.history=[],this.pointers=new Map,this.query="",this.closeOutsideSearch=e=>{this.query&&!e.composedPath().includes(this.renderRoot.querySelector(".search"))&&(this.query="")},this.panel=!0,this.dark=!1,this.z=1,this.x=0,this.y=0,this.ro=new ResizeObserver(()=>{this.clientWidth&&(this.mobile=this.clientWidth<760,this.fit())}),this.key=e=>{if(!(!this.active||this.d)){if(e.key==="Escape"){if(this.query){this.query="",this.renderRoot.querySelector(".search input")?.focus();return}this.query="",this.wide=!1,this.renderRoot.activeElement?.blur()}e.key==="/"&&!e.metaKey&&!e.ctrlKey&&!["INPUT","TEXTAREA","SELECT"].includes(this.renderRoot.activeElement?.tagName)&&(e.preventDefault(),this.renderRoot.querySelector("input")?.focus())}}}connectedCallback(){super.connectedCallback(),window.addEventListener("keydown",this.key),window.addEventListener("pointerdown",this.closeOutsideSearch,!0),window.addEventListener("focusin",this.closeOutsideSearch,!0)}disconnectedCallback(){super.disconnectedCallback(),this.pointers.clear(),this.ro.disconnect(),window.removeEventListener("keydown",this.key),window.removeEventListener("pointerdown",this.closeOutsideSearch,!0),window.removeEventListener("focusin",this.closeOutsideSearch,!0),clearTimeout(this.timer),this.ticket=(this.ticket||0)+1}updated(e){if(!this.active){this.pointers.clear();return}this.appState&&(e.has("active")||e.has("appState")&&!e.get("appState"))?this.load():e.has("appState")&&this.g&&!this.chosen&&this.home&&this.home!==this.root&&this.select(this.home,!1),e.has("mobile")&&(this.panel=!this.mobile);let t=this.canvas;t&&t!==this.observed&&(this.ro.disconnect(),this.ro.observe(t),this.observed=t)}get canvas(){return this.renderRoot?.querySelector(".canvas")}get home(){let e=this.appState.settings?.homePerson||this.appState.linkedPerson?.gramps_id;return this.g?.people.find(t=>t.gramps_id===e)?.handle}get canWrite(){let e=this.appState.permissions;return e?.canAdd&&e?.canEdit}async load(e){let t=this.ticket=(this.ticket||0)+1;this.error="";try{let r=await lt(this.appState);if(t!==this.ticket)return;if(this.g=r,e??=this.root,this.root=r.byId.has(e)?e:this.home||r.people[0]?.handle,!this.root){this.error="No people are visible in this tree.";return}this.history=this.history.filter(a=>r.byId.has(a)),this.redraw()}catch(r){this.error=r.message}}select(e,t=!0){e&&(t&&(this.chosen=!0,e!==this.root&&this.history.push(this.root)),this.root=e,this.query="",this.mobile&&(this.panel=!1),this.redraw())}redraw(){this.chart=Nt(this.g,this.root,this.mode,this.depth),this.requestUpdate(),this.updateComplete.then(()=>this.fit())}fit(e=!1){let t=this.canvas,r=this.chart;if(!t?.clientWidth||!r)return;this.z=Math.min(1.14,(t.clientWidth-42)/(r.right-r.left),Math.max(100,t.clientHeight-155)/(r.bottom-r.top));let a=r.nodes[0],s=!e&&this.z<.74;s&&(this.z=.84),this.x=t.clientWidth/2-this.z*(s?a.x:(r.left+r.right)/2);let l=(r.bottom-r.top)*this.z>t.clientHeight-155;this.y=t.clientHeight/2-this.z*(s&&l?a.y:(r.top+r.bottom)/2),this.position()}position(){let e=this.renderRoot.querySelector(".world");e&&(e.style.transform="translate("+this.x+"px,"+this.y+"px) scale("+this.z+")",this.renderRoot.querySelector(".percent").textContent=Math.round(this.z*100)+"%")}zoom(e,t=this.canvas.clientWidth/2,r=this.canvas.clientHeight/2){let a=Math.min(2.5,Math.max(.08,this.z*e));this.x=t-(t-this.x)*a/this.z,this.y=r-(r-this.y)*a/this.z,this.z=a,this.position()}wheel(e){if(e.target.closest(".floating"))return;e.preventDefault();let t=this.canvas.getBoundingClientRect();this.zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.002)),e.clientX-t.left,e.clientY-t.top)}start(e){if(e.button!==0||e.target.closest(".floating"))return;let t=e.pointerType==="touch";if(!(!t&&e.target.closest("button"))&&(this.query="",this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY}),!t||this.pointers.size>1||!e.target.closest("button")))for(let r of this.pointers.keys())this.canvas.setPointerCapture(r)}move(e){let t=this.pointers.get(e.pointerId);if(!t)return;let r=e.clientX-t.x,a=e.clientY-t.y;if(!this.canvas.hasPointerCapture(e.pointerId)){if(Math.hypot(r,a)<6)return;this.canvas.setPointerCapture(e.pointerId)}let[s,l]=this.pointers.values(),i=l&&Math.hypot(s.x-l.x,s.y-l.y);if(t.x=e.clientX,t.y=e.clientY,!l){this.x+=r,this.y+=a,this.position();return}if(t!==s&&t!==l)return;this.x+=r/2,this.y+=a/2;let f=this.canvas.getBoundingClientRect(),u=Math.hypot(s.x-l.x,s.y-l.y);this.zoom(Math.max(8,u)/Math.max(8,i),(s.x+l.x)/2-f.left,(s.y+l.y)/2-f.top)}end(e){e.type==="lostpointercapture"&&e.target!==this.canvas||this.pointers.delete(e.pointerId)}results(e,t){let r=Me(e);return this.g.people.filter(a=>a.handle!==t&&Me(A(a)+" "+a.gramps_id).includes(r)).slice(0,8)}matches(e,t,r){let a=this.results(e,r);return x`<div class="matches">
-      ${a.length?a.map(s=>x`<button type="button" @click=${()=>t(s.handle)}>
-                ${G(s)}<span>${A(s)}<small>${Xt(s)}</small></span>
+    ${k(r)}
+  </button>`,ba=["Child","Partner","Sibling","Mother","Father"],Ca={Parents:"Mother",Children:"Child",Partners:"Partner",Siblings:"Sibling"},va=r=>A(r).split(/\s+/).filter((e,t,a)=>t===0||t===a.length-1).map(e=>Array.from(e)[0]).join("").toUpperCase(),G=(r,e="")=>x`<span
+    class="avatar ${e} c${[...A(r)].reduce((t,a)=>t+a.codePointAt(0),0)%6}"
+    >${va(r)}</span
+  >`,_e=r=>r.toLowerCase().trim().replaceAll(/\s+/g," "),Kt=r=>[le(r),r.gramps_id].filter(Boolean).join(" \xB7 "),it=(r,e,t)=>!["Mother","Father"].includes(t)||!r.links.get(e).up.length||fe(r,e,t).length>0,dt=class extends q{static properties={appState:{attribute:!1},active:{type:Boolean},dark:{state:!0},panel:{state:!0},wide:{state:!0},query:{state:!0},d:{state:!0},busy:{state:!0},error:{state:!0},toast:{state:!0},mobile:{state:!0}};static styles=Be`
+    ${ne(Xt)}
+  `;constructor(){super(),this.mode="Family",this.depth=2,this.history=[],this.pointers=new Map,this.query="",this.closeOutsideSearch=e=>{this.query&&!e.composedPath().includes(this.renderRoot.querySelector(".search"))&&(this.query="")},this.panel=!0,this.dark=!1,this.z=1,this.x=0,this.y=0,this.ro=new ResizeObserver(()=>{this.clientWidth&&(this.mobile=this.clientWidth<760,this.fit())}),this.key=e=>{if(!(!this.active||this.d)){if(e.key==="Escape"){if(this.query){this.query="",this.renderRoot.querySelector(".search input")?.focus();return}this.query="",this.wide=!1,this.renderRoot.activeElement?.blur()}e.key==="/"&&!e.metaKey&&!e.ctrlKey&&!["INPUT","TEXTAREA","SELECT"].includes(this.renderRoot.activeElement?.tagName)&&(e.preventDefault(),this.renderRoot.querySelector("input")?.focus())}}}connectedCallback(){super.connectedCallback(),window.addEventListener("keydown",this.key),window.addEventListener("pointerdown",this.closeOutsideSearch,!0),window.addEventListener("focusin",this.closeOutsideSearch,!0)}disconnectedCallback(){super.disconnectedCallback(),this.pointers.clear(),this.ro.disconnect(),window.removeEventListener("keydown",this.key),window.removeEventListener("pointerdown",this.closeOutsideSearch,!0),window.removeEventListener("focusin",this.closeOutsideSearch,!0),clearTimeout(this.timer),this.ticket=(this.ticket||0)+1}updated(e){if(!this.active){this.pointers.clear();return}this.appState&&(e.has("active")||e.has("appState")&&!e.get("appState"))?this.load():e.has("appState")&&this.g&&!this.chosen&&this.home&&this.home!==this.root&&this.select(this.home,!1),e.has("mobile")&&(this.panel=!this.mobile);let t=this.canvas;t&&t!==this.observed&&(this.ro.disconnect(),this.ro.observe(t),this.observed=t)}get canvas(){return this.renderRoot?.querySelector(".canvas")}get home(){let e=this.appState.settings?.homePerson||this.appState.linkedPerson?.gramps_id;return this.g?.people.find(t=>t.gramps_id===e)?.handle}get canWrite(){let e=this.appState.permissions;return e?.canAdd&&e?.canEdit}async load(e){let t=this.ticket=(this.ticket||0)+1;this.error="";try{let a=await ft(this.appState);if(t!==this.ticket)return;if(this.g=a,e??=this.root,this.root=a.byId.has(e)?e:this.home||a.people[0]?.handle,!this.root){this.error="No people are visible in this tree.";return}this.history=this.history.filter(o=>a.byId.has(o)),this.redraw()}catch(a){this.error=a.message}}select(e,t=!0){e&&(t&&(this.chosen=!0,e!==this.root&&this.history.push(this.root)),this.root=e,this.query="",this.mobile&&(this.panel=!1),this.redraw())}redraw(){this.chart=Wt(this.g,this.root,this.mode,this.depth),this.requestUpdate(),this.updateComplete.then(()=>this.fit())}fit(e=!1){let t=this.canvas,a=this.chart;if(!t?.clientWidth||!a)return;this.z=Math.min(1.14,(t.clientWidth-42)/(a.right-a.left),Math.max(100,t.clientHeight-155)/(a.bottom-a.top));let o=a.nodes[0],s=!e&&this.z<.74;s&&(this.z=.84),this.x=t.clientWidth/2-this.z*(s?o.x:(a.left+a.right)/2);let l=(a.bottom-a.top)*this.z>t.clientHeight-155;this.y=t.clientHeight/2-this.z*(s&&l?o.y:(a.top+a.bottom)/2),this.position()}position(){let e=this.renderRoot.querySelector(".world");e&&(e.style.transform="translate("+this.x+"px,"+this.y+"px) scale("+this.z+")",this.renderRoot.querySelector(".percent").textContent=Math.round(this.z*100)+"%")}zoom(e,t=this.canvas.clientWidth/2,a=this.canvas.clientHeight/2){let o=Math.min(2.5,Math.max(.08,this.z*e));this.x=t-(t-this.x)*o/this.z,this.y=a-(a-this.y)*o/this.z,this.z=o,this.position()}wheel(e){if(e.target.closest(".floating"))return;e.preventDefault();let t=this.canvas.getBoundingClientRect();this.zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.002)),e.clientX-t.left,e.clientY-t.top)}start(e){if(e.button!==0||e.target.closest(".floating"))return;let t=e.pointerType==="touch";if(!(!t&&e.target.closest("button"))&&(this.query="",this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY}),!t||this.pointers.size>1||!e.target.closest("button")))for(let a of this.pointers.keys())this.canvas.setPointerCapture(a)}move(e){let t=this.pointers.get(e.pointerId);if(!t)return;let a=e.clientX-t.x,o=e.clientY-t.y;if(!this.canvas.hasPointerCapture(e.pointerId)){if(Math.hypot(a,o)<6)return;this.canvas.setPointerCapture(e.pointerId)}let[s,l]=this.pointers.values(),i=l&&Math.hypot(s.x-l.x,s.y-l.y);if(t.x=e.clientX,t.y=e.clientY,!l){this.x+=a,this.y+=o,this.position();return}if(t!==s&&t!==l)return;this.x+=a/2,this.y+=o/2;let f=this.canvas.getBoundingClientRect(),u=Math.hypot(s.x-l.x,s.y-l.y);this.zoom(Math.max(8,u)/Math.max(8,i),(s.x+l.x)/2-f.left,(s.y+l.y)/2-f.top)}end(e){e.type==="lostpointercapture"&&e.target!==this.canvas||this.pointers.delete(e.pointerId)}results(e,t){let a=_e(e);return this.g.people.filter(o=>o.handle!==t&&_e(A(o)+" "+o.gramps_id).includes(a)).slice(0,8)}matches(e,t,a){let o=this.results(e,a);return x`<div class="matches">
+      ${o.length?o.map(s=>x`<button type="button" @click=${()=>t(s.handle)}>
+                ${G(s)}<span>${A(s)}<small>${Kt(s)}</small></span>
               </button>`):x`<small>No matching people</small>`}
-    </div>`}pickSearchResult(e){e&&(this.mode="Family",this.select(e),this.renderRoot.querySelector(".search input").blur())}searchKey(e){if(e.isComposing)return;if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault(),this.query.trim()&&this.pickSearchResult(this.results(this.query)[0]?.handle);return}if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;let t=[...e.currentTarget.querySelectorAll("input, .matches button")];if(t.length<2)return;e.preventDefault();let r=e.key==="ArrowDown"?1:-1;t[(t.indexOf(e.target)+r+t.length)%t.length].focus()}header(){return x`<header>
-      <div class="brand">${k(ot,29)}Kinship</div>
+    </div>`}pickSearchResult(e){e&&(this.mode="Family",this.select(e),this.renderRoot.querySelector(".search input").blur())}searchKey(e){if(e.isComposing)return;if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault(),this.query.trim()&&this.pickSearchResult(this.results(this.query)[0]?.handle);return}if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;let t=[...e.currentTarget.querySelectorAll("input, .matches button")];if(t.length<2)return;e.preventDefault();let a=e.key==="ArrowDown"?1:-1;t[(t.indexOf(e.target)+a+t.length)%t.length].focus()}header(){return x`<header>
+      <div class="brand">${k(st,29)}Kinship</div>
       <div class="search" @keydown=${this.searchKey}>
         ${k(rt,17)}<input
           type="search"
@@ -867,29 +883,29 @@ dialog select {
         ${this.query.trim()?this.matches(this.query,e=>this.pickSearchResult(e)):h}
       </div>
       <div class="right">
-        ${P($e,"Find relationship path",()=>this.showPath())}
-        ${P(this.dark?at:Ze,"Switch theme",()=>this.dark=!this.dark)}
-        ${P(this.wide?Je:Ke,"Expand or restore",()=>this.wide=!this.wide)}
-        ${P(Ye,"Toggle profile",()=>this.panel=!this.panel)}
+        ${P(ke,"Find relationship path",()=>this.showPath())}
+        ${P(this.dark?ot:Ye,"Switch theme",()=>this.dark=!this.dark)}
+        ${P(this.wide?Qe:Je,"Expand or restore",()=>this.wide=!this.wide)}
+        ${P(et,"Toggle profile",()=>this.panel=!this.panel)}
         ${this.canWrite?x`<button
               class="primary add"
               aria-label="Add relative"
               @click=${()=>this.open(this.root)}
             >
-              ${k(j)}<span>Add relative</span>
+              ${k(K)}<span>Add relative</span>
             </button>`:h}
       </div>
-    </header>`}card(e){let t=this.g.byId.get(e.h),r=e.h===this.root;return x`<div
-      class="node ${r?"focus":""}"
-      style="left:${e.x-Pe/2}px;top:${e.y-N/2}px"
+    </header>`}card(e){let t=this.g.byId.get(e.h),a=e.h===this.root;return x`<div
+      class="node ${a?"focus":""}"
+      style="left:${e.x-Me/2}px;top:${e.y-N/2}px"
     >
       <button
         class="person"
-        title=${[A(t),Xt(t),e.role].join(" \xB7 ")}
-        @click=${()=>{r?this.panel=!0:this.select(e.h)}}
+        title=${[A(t),Kt(t),e.role].join(" \xB7 ")}
+        @click=${()=>{a?this.panel=!0:this.select(e.h)}}
       >
         ${G(t)}<span
-          ><b>${A(t)}</b><small>${se(t)||e.role}</small></span
+          ><b>${A(t)}</b><small>${le(t)||e.role}</small></span
         >
       </button>
       ${this.canWrite?x`<button
@@ -898,7 +914,7 @@ dialog select {
             title="Add relative to ${A(t)}"
             @click=${()=>this.open(e.h)}
           >
-            ${k(j,16)}
+            ${k(K,16)}
           </button>`:h}
     </div>`}tree(){let e=this.chart;return x`<section
       aria-label="Relationship tree"
@@ -912,23 +928,23 @@ dialog select {
     >
       <div class="world">
         <svg width="1" height="1" class="lines">
-          ${e.edges.map(t=>kt`<path d=${t}/>`)}
+          ${e.edges.map(t=>Mt`<path d=${t}/>`)}
         </svg>
         ${e.couples.map(t=>x`<div
               class="heart"
               title=${t.married?"Married":"Family"}
               style="left:${t.x}px;top:${t.y}px"
             >
-              ${k(t.married?Xe:Ae,14)}
+              ${k(t.married?je:$e,14)}
             </div>`)}
-        ${Ut(e.nodes,t=>t.h,t=>this.card(t))}
+        ${Ot(e.nodes,t=>t.h,t=>this.card(t))}
       </div>
       <div class="floating modes">
-        ${[["Family",st],["Ancestors",We],["Descendants",$e]].map(([t,r])=>x`<button
+        ${[["Family",lt],["Ancestors",Xe],["Descendants",ke]].map(([t,a])=>x`<button
               aria-pressed=${this.mode===t}
               @click=${()=>{this.mode=t,this.redraw()}}
             >
-              ${k(r,16)}${t}
+              ${k(a,16)}${t}
             </button>`)}
         <label
           ><select
@@ -939,28 +955,28 @@ dialog select {
             ${[1,2,3,4,5].map(t=>x`<option value=${t} ?selected=${this.depth===t}>
                   ${t} gen
                 </option>`)}</select
-          >${k(Ge,14)}</label
+          >${k(We,14)}</label
         >
       </div>
       <div class="floating nav">
-        ${P(Ie,"Previous person",()=>this.select(this.history.pop(),!1),!this.history.length)}${P(ye,"Home person",()=>this.select(this.home),!this.home)}${P(et,"Refresh tree",()=>this.load())}
+        ${P(Ve,"Previous person",()=>this.select(this.history.pop(),!1),!this.history.length)}${P(Ae,"Home person",()=>this.select(this.home),!this.home)}${P(tt,"Refresh tree",()=>this.load())}
       </div>
       <div class="floating zoom">
-        ${P(Qe,"Zoom out",()=>this.zoom(.82))}<button
+        ${P(Ze,"Zoom out",()=>this.zoom(.82))}<button
           class="percent"
           title="Actual size"
           @click=${()=>this.zoom(1/this.z)}
         >
           100%</button
-        >${P(j,"Zoom in",()=>this.zoom(1.22))}${P(tt,"Fit tree",()=>this.fit(!0))}
+        >${P(K,"Zoom in",()=>this.zoom(1.22))}${P(at,"Fit tree",()=>this.fit(!0))}
       </div>
       <span class="count"
         >${e.nodes.length} of ${this.g.people.length} people</span
       >
-    </section>`}profile(){let e=this.g.byId.get(this.root),t=e.profile.birth||{},r=e.profile.death||{};return x`<aside>
+    </section>`}profile(){let e=this.g.byId.get(this.root),t=e.profile.birth||{},a=e.profile.death||{};return x`<aside>
       <div class="scroll">
         <div class="cover">
-          <img src=${Wt} alt="" />${P(K,"Close profile",()=>this.panel=!1)}
+          <img src=${jt} alt="" />${P(J,"Close profile",()=>this.panel=!1)}
         </div>
         <div class="bio">
           ${G(e,"big")}
@@ -968,20 +984,20 @@ dialog select {
           <div class="meta">
             ${[e.gramps_id,["Female","Male"][e.gender]].filter(Boolean).join("  \xB7  ")}
           </div>
-          ${t.date||r.date?x`<p>
-                ${k(Ne,15)}${[t.date,r.date].filter(Boolean).join(" \u2013 ")||""}${t.date?"":" (death)"}
+          ${t.date||a.date?x`<p>
+                ${k(Ge,15)}${[t.date,a.date].filter(Boolean).join(" \u2013 ")||""}${t.date?"":" (death)"}
               </p>`:h}
-          ${t.place?x`<p>${k(je,15)}${t.place}</p>`:h}
+          ${t.place?x`<p>${k(Ke,15)}${t.place}</p>`:h}
         </div>
-        ${Object.entries(this.g.relatives(this.root)).map(([a,s])=>x` <section class="group">
+        ${Object.entries(this.g.relatives(this.root)).map(([o,s])=>x` <section class="group">
               <h3>
-                ${a} <small>${s.length}</small>${this.canWrite&&(a!=="Parents"||["Mother","Father"].some(l=>ft(this.g,this.root,l)))?P(j,"Add "+a.toLowerCase(),()=>this.open(this.root,hr[a])):h}
+                ${o} <small>${s.length}</small>${this.canWrite&&(o!=="Parents"||["Mother","Father"].some(l=>it(this.g,this.root,l)))?P(K,"Add "+o.toLowerCase(),()=>this.open(this.root,Ca[o])):h}
               </h3>
               ${s.length?s.map(l=>{let i=this.g.byId.get(l);return x`<button
                       class="row"
                       @click=${()=>this.select(l)}
                     >
-                      ${G(i)}<span>${A(i)}${se(i)?x`<small>${se(i)}</small>`:h}</span>${k(Se,15)}
+                      ${G(i)}<span>${A(i)}${le(i)?x`<small>${le(i)}</small>`:h}</span>${k(ye,15)}
                     </button>`}):x`<small>None recorded</small>`}
             </section>`)}
       </div>
@@ -989,16 +1005,16 @@ dialog select {
         <button
           @click=${()=>this.dispatchEvent(new CustomEvent("nav",{detail:{path:"person/"+e.gramps_id},bubbles:!0,composed:!0}))}
         >
-          Open full profile ${k(Ve,16)}
+          Open full profile ${k(Ne,16)}
         </button>
       </footer>
-    </aside>`}showPath(){this.d={path:!0,search:""},this.updateComplete.then(()=>this.renderRoot.querySelector("dialog")?.showModal())}pathDialog(){let e=this.d.existing,t=e&&zt(this.g,this.root,e);return x`<dialog
+    </aside>`}showPath(){this.d={path:!0,search:""},this.updateComplete.then(()=>this.renderRoot.querySelector("dialog")?.showModal())}pathDialog(){let e=this.d.existing,t=e&&Vt(this.g,this.root,e);return x`<dialog
       aria-label="Find relationship path"
       @cancel=${()=>this.dismiss()}
     >
       <div class="title">
         <h2>Relationship path</h2>
-        ${P(K,"Close path",()=>this.dismiss())}
+        ${P(J,"Close path",()=>this.dismiss())}
       </div>
       <label
         >From ${A(this.g.byId.get(this.root))} to
@@ -1007,20 +1023,20 @@ dialog select {
           type="search"
           placeholder="Name or Gramps ID"
           .value=${this.d.search}
-          @input=${r=>this.patch({search:r.target.value,existing:""})}
+          @input=${a=>this.patch({search:a.target.value,existing:""})}
         />
       </label>
       ${e?t.length?x`<div class="route">
-              ${t.map(({h:r,role:a})=>{let s=this.g.byId.get(r);return x`<button
+              ${t.map(({h:a,role:o})=>{let s=this.g.byId.get(a);return x`<button
                   class="row"
-                  @click=${()=>{this.dismiss(),this.select(r)}}
+                  @click=${()=>{this.dismiss(),this.select(a)}}
                 >
                   ${G(s)}<span
-                    ><small>${a} · ${s.gramps_id}</small>${A(s)}</span
-                  >${k(Se,16)}
+                    ><small>${o} · ${s.gramps_id}</small>${A(s)}</span
+                  >${k(ye,16)}
                 </button>`})}
-            </div>`:x`<p>No connection found in the visible records.</p>`:this.matches(this.d.search,r=>this.patch({existing:r,search:A(this.g.byId.get(r))}),this.root)}
-    </dialog>`}open(e,t="Child"){this.canWrite&&(this.d={h:e,given:"",surname:"",gender:2,search:"",existing:"",link:!1},this.role(ft(this.g,e,t)?t:"Father"),this.updateComplete.then(()=>this.renderRoot.querySelector("dialog")?.showModal()))}role(e){let t=le(this.g,this.d.h,e);this.patch({role:e,family:t.length===1?t[0].handle:t.length?"?":"",gender:e==="Father"?1:e==="Mother"?0:2})}patch(e){this.d={...this.d,warning:"",allow:!1,...e}}dismiss(){this.busy||(this.renderRoot.querySelector("dialog")?.close(),this.d=null)}async submit(e){if(e.preventDefault(),this.busy||!this.canWrite)return;let t=this.d;this.busy=!0;try{let r=await It(this.appState,this.g,t.h,t);this.busy=!1,this.dismiss(),this.mode="Family",this.chosen=!0,this.root!==t.h&&this.history.push(this.root),await this.load(t.h),this.toast={id:r,text:(this.g.byId.has(r)?A(this.g.byId.get(r)):"Relative")+" "+(t.link?"linked":"added")},clearTimeout(this.timer),this.timer=setTimeout(()=>this.toast=null,6e3)}catch(r){r.created?(await this.load(),this.patch({link:!0,existing:r.created,warning:"Person created. Check the family and retry linking. "+r.message})):this.patch({warning:r.message})}finally{this.busy=!1}}dialog(){if(this.d.path)return this.pathDialog();let e=this.d,t=this.g,r=t.byId.get(e.h),a=le(t,e.h,e.role),s=!e.link&&e.given.trim()&&t.people.find(f=>Me(A(f))===Me(e.given+" "+e.surname)),l=t.byId.get(e.existing),i=(e.link?!!l:!!e.given.trim())&&e.family!=="?"&&(!s||e.allow);return x`<dialog
+            </div>`:x`<p>No connection found in the visible records.</p>`:this.matches(this.d.search,a=>this.patch({existing:a,search:A(this.g.byId.get(a))}),this.root)}
+    </dialog>`}open(e,t="Child"){this.canWrite&&(this.d={h:e,given:"",surname:"",gender:2,search:"",existing:"",link:!1},this.role(it(this.g,e,t)?t:"Father"),this.updateComplete.then(()=>this.renderRoot.querySelector("dialog")?.showModal()))}role(e){let t=fe(this.g,this.d.h,e);this.patch({role:e,family:t.length===1?t[0].handle:t.length?"?":"",gender:e==="Father"?1:e==="Mother"?0:2})}patch(e){this.d={...this.d,warning:"",allow:!1,...e}}dismiss(){this.busy||(this.renderRoot.querySelector("dialog")?.close(),this.d=null)}async submit(e){if(e.preventDefault(),this.busy||!this.canWrite)return;let t=this.d;this.busy=!0;try{let a=await Nt(this.appState,this.g,t.h,t);this.busy=!1,this.dismiss(),this.mode="Family",this.chosen=!0,this.root!==t.h&&this.history.push(this.root),await this.load(t.h),this.toast={id:a,text:(this.g.byId.has(a)?A(this.g.byId.get(a)):"Relative")+" "+(t.link?"linked":"added")},clearTimeout(this.timer),this.timer=setTimeout(()=>this.toast=null,6e3)}catch(a){a.created?(await this.load(),this.patch({link:!0,existing:a.created,warning:"Person created. Check the family and retry linking. "+a.message})):this.patch({warning:a.message})}finally{this.busy=!1}}dialog(){if(this.d.path)return this.pathDialog();let e=this.d,t=this.g,a=t.byId.get(e.h),o=fe(t,e.h,e.role),s=!e.link&&e.given.trim()&&t.people.find(f=>_e(A(f))===_e(e.given+" "+e.surname)),l=t.byId.get(e.existing),i=(e.link?!!l:!!e.given.trim())&&e.family!=="?"&&(!s||e.allow);return x`<dialog
       aria-labelledby="addTitle"
       @cancel=${f=>{f.preventDefault(),this.dismiss()}}
     >
@@ -1028,39 +1044,39 @@ dialog select {
         <fieldset ?disabled=${this.busy}>
           <div class="title">
             <h2 id="addTitle">Add a relative</h2>
-            ${P(K,"Close",()=>this.dismiss())}
+            ${P(J,"Close",()=>this.dismiss())}
           </div>
           <div class="target">
-            ${G(r)}${A(r)}<small>${r.gramps_id}</small>
+            ${G(a)}${A(a)}<small>${a.gramps_id}</small>
           </div>
-          <label>Relationship to ${r.profile.name_given||A(r)}</label>
+          <label>Relationship to ${a.profile.name_given||A(a)}</label>
           <div class="roles">
-            ${xr.map(f=>x`<button
+            ${ba.map(f=>x`<button
                   type="button"
                   aria-pressed=${f===e.role}
-                  ?disabled=${!ft(t,e.h,f)}
+                  ?disabled=${!it(t,e.h,f)}
                   @click=${()=>this.role(f)}
                 >
                   ${f}
                 </button>`)}
           </div>
-          ${a.length?x`<label
+          ${o.length?x`<label
                 >Family<select
                   @change=${f=>this.patch({family:f.target.value})}
                 >
-                  ${a.length>1?x`<option
+                  ${o.length>1?x`<option
                         value="?"
                         ?selected=${e.family==="?"}
                         disabled
                       >
                         Choose a family
                       </option>`:h}
-                  ${a.map(f=>x`<option
+                  ${o.map(f=>x`<option
                         value=${f.handle}
                         ?selected=${e.family===f.handle}
                       >
                         ${R(f).map(u=>A(t.byId.get(u))).join(" & ")||"Parents unknown"}
-                        · ${f.gramps_id} · ${D(f).length} children
+                        · ${f.gramps_id} · ${B(f).length} children
                       </option>`)}
                   ${["Child","Partner"].includes(e.role)?x`<option value="" ?selected=${!e.family}>
                         Start a separate family
@@ -1073,12 +1089,12 @@ dialog select {
                   aria-pressed=${e.link===f}
                   @click=${()=>this.patch({link:f,existing:""})}
                 >
-                  ${k(f?Ae:ke,16)}${f?"Link existing":"New person"}
+                  ${k(f?$e:Pe,16)}${f?"Link existing":"New person"}
                 </button>`)}
           </div>
           ${e.link?l?x`<div class="target">
                   ${G(l)}${A(l)}
-                  <small>${l.gramps_id}</small>${P(K,"Clear person",()=>this.patch({existing:""}))}
+                  <small>${l.gramps_id}</small>${P(J,"Clear person",()=>this.patch({existing:""}))}
                 </div>`:x`<label
                     >Find a relative<input
                       placeholder="Name or Gramps ID"
@@ -1135,7 +1151,7 @@ dialog select {
           <div class="actions">
             <button type="button" @click=${()=>this.dismiss()}>Cancel</button
             ><button class="primary" ?disabled=${!i}>
-              ${k(we)}${this.busy?"Saving\u2026":(e.link?"Link ":"Add ")+e.role.toLowerCase()}
+              ${k(Se)}${this.busy?"Saving\u2026":(e.link?"Link ":"Add ")+e.role.toLowerCase()}
             </button>
           </div>
         </fieldset>
@@ -1151,13 +1167,13 @@ dialog select {
       </div>
       ${this.d?this.dialog():h}
       ${this.toast?x`<div class="toast" role="status">
-            ${k(we)}${this.toast.text}<button
+            ${k(Se)}${this.toast.text}<button
               @click=${()=>{this.select(this.toast.id),this.toast=null}}
             >
               View
             </button>
           </div>`:h}
-    </main>`:x`<div class="status">Opening your tree…</div>`:h}};async function Do(o){await o.ready(),customElements.get("kinship-tree")||customElements.define("kinship-tree",it),o.registerView({name:"tree",tag:"kinship-tree",title:"Kinship",icon:"M10 3h4v5h-1v3h7v5h2v5h-6v-5h2v-3h-5v3h2v5H9v-5h2v-3H6v3h2v5H2v-5h2v-5h7V8H9V3z"})}export{Do as register};
+    </main>`:x`<div class="status">Opening your tree…</div>`:h}};async function Jt(r){await r.ready(),customElements.get("kinship-tree")||customElements.define("kinship-tree",dt),r.registerView({name:"tree",tag:"kinship-tree",title:"Kinship",icon:"M10 3h4v5h-1v3h7v5h2v5h-6v-5h2v-3h-5v3h2v5H9v-5h2v-3H6v3h2v5H2v-5h2v-5h7V8H9V3z"})}await Jt({ready:async()=>{},registerView:()=>{}});var ut=[["Ira","Mehta",0,"1992-03-18","","Pune, India"],["Dev","Mehta",1,"1960"],["Maya","Rao",0,"1964"],["Nikhil","Mehta",1,"1989"],["Arjun","Sen",1,"1990"],["Leela","Sen",0,"2018"],["Kabir","Sen",1,"2021"],["Vikram","Mehta",1,"1931","2010"],["Tara","Kapoor",0,"1937","2017"],["Mohan","Rao",1,"1934","2016"],["Asha","Das",0,"1940"]].map(([r,e,t,a,o,s],l)=>({handle:String(l),gramps_id:"I"+String(l+1).padStart(4,"0"),gender:t,profile:{name_given:r,name_surname:e,birth:{date:a,place:s},death:{date:o}}})),W=[[1,2,0,3],[4,0,5,6],[7,8,1],[9,10,2]].map(([r,e,...t],a)=>({handle:"f"+a,gramps_id:"F00"+a,type:"Married",father_handle:String(r),mother_handle:String(e),child_ref_list:t.map(o=>({ref:String(o)}))})),Qt=document.querySelector("kinship-tree");Qt.appState={settings:{homePerson:"I0001"},permissions:{canAdd:!0,canEdit:!0},apiGet:async r=>({data:structuredClone(r.includes("/people/")?ut:r.endsWith("/")?W:W.find(e=>r.endsWith("/"+e.handle)))}),apiPost:async(r,e)=>{for(let t of e)t._class==="Person"?ut.push({...t,gramps_id:"I0"+ut.length,profile:{name_given:t.primary_name.first_name,name_surname:t.primary_name.surname_list[0]?.surname,birth:{},death:{}}}):W.push({...t,handle:"f"+W.length,gramps_id:"F00"+W.length});return{data:[]}},apiPut:async(r,e)=>(W[W.findIndex(t=>t.handle===e.handle)]=e,{data:[]})};Qt.addEventListener("nav",()=>alert("Full profiles are available in Gramps Web. This demo only stores changes until you reload."));
 /*! Bundled license information:
 
 @lit/reactive-element/css-tag.js:
@@ -1448,88 +1464,167 @@ lucide/dist/esm/lucide.js:
    * See the LICENSE file in the root directory of this source tree.
    *)
 */
+</script>
+<!--
+MIT License
 
-{
-await Do({ ready: async () => {}, registerView: () => {} })
-const people = [
-  ['Ira', 'Mehta', 0, '1992-03-18', '', 'Pune, India'],
-  ['Dev', 'Mehta', 1, '1960'],
-  ['Maya', 'Rao', 0, '1964'],
-  ['Nikhil', 'Mehta', 1, '1989'],
-  ['Arjun', 'Sen', 1, '1990'],
-  ['Leela', 'Sen', 0, '2018'],
-  ['Kabir', 'Sen', 1, '2021'],
-  ['Vikram', 'Mehta', 1, '1931', '2010'],
-  ['Tara', 'Kapoor', 0, '1937', '2017'],
-  ['Mohan', 'Rao', 1, '1934', '2016'],
-  ['Asha', 'Das', 0, '1940'],
-].map(([given, surname, gender, date, end, place], i) => ({
-  handle: String(i),
-  gramps_id: 'I' + String(i + 1).padStart(4, '0'),
-  gender,
-  profile: {
-    name_given: given,
-    name_surname: surname,
-    birth: { date, place },
-    death: { date: end },
-  },
-}))
-const families = [
-  [1, 2, 0, 3],
-  [4, 0, 5, 6],
-  [7, 8, 1],
-  [9, 10, 2],
-].map(([a, b, ...kids], i) => ({
-  handle: 'f' + i,
-  gramps_id: 'F00' + i,
-  type: 'Married',
-  father_handle: String(a),
-  mother_handle: String(b),
-  child_ref_list: kids.map((n) => ({ ref: String(n) })),
-}))
-const tree = document.querySelector('kinship-tree')
-tree.appState = {
-  settings: { homePerson: 'I0001' },
-  permissions: { canAdd: true, canEdit: true },
-  apiGet: async (url) => ({
-    data: structuredClone(
-      url.includes('/people/')
-        ? people
-        : url.endsWith('/')
-          ? families
-          : families.find((f) => url.endsWith('/' + f.handle)),
-    ),
-  }),
-  apiPost: async (url, data) => {
-    for (const obj of data)
-      if (obj._class === 'Person')
-        people.push({
-          ...obj,
-          gramps_id: 'I0' + people.length,
-          profile: {
-            name_given: obj.primary_name.first_name,
-            name_surname: obj.primary_name.surname_list[0]?.surname,
-            birth: {},
-            death: {},
-          },
-        })
-      else
-        families.push({
-          ...obj,
-          handle: 'f' + families.length,
-          gramps_id: 'F00' + families.length,
-        })
-    return { data: [] }
-  },
-  apiPut: async (url, f) => {
-    families[families.findIndex((v) => v.handle === f.handle)] = f
-    return { data: [] }
-  },
-}
-tree.addEventListener('nav', () =>
-  alert(
-    'Full profiles are available in Gramps Web. This demo only stores changes until you reload.',
-  ),
-)
+Copyright (c) 2026 varunsudarshan
 
-}</script></body></html>
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+lit
+BSD 3-Clause License
+
+Copyright (c) 2017 Google LLC. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+lit-html
+BSD 3-Clause License
+
+Copyright (c) 2017 Google LLC. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+lit-element
+BSD 3-Clause License
+
+Copyright (c) 2017 Google LLC. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+@lit/reactive-element
+BSD 3-Clause License
+
+Copyright (c) 2017 Google LLC. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+lucide
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+-->
+</body></html>
