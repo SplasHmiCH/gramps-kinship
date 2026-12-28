@@ -1,0 +1,3 @@
+# Preserve the hash of each plugin bundle across platforms.
+mirror/**/plugin.js -text linguist-generated=true
+demo.html -text linguist-generated=true

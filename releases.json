@@ -1,0 +1,15 @@
+[
+  {
+    "version": "1.1.0",
+    "pluginApi": "1.0",
+    "sha": "5fdb63bf3c28b461110a509803671777a334ae82",
+    "sha256": "5fdb63bf3c28b461110a509803671777a334ae8211511cc983f5042886f920d7",
+    "notes": "Pinch to zoom and pan with two fingers, including over person cards."
+  },
+  {
+    "version": "1.0.0",
+    "pluginApi": "1.0",
+    "sha": "937f596c9d2820cebf6ab1dc4def6e6161ec06ac",
+    "sha256": "937f596c9d2820cebf6ab1dc4def6e6161ec06ac01778e31275351a80d531145"
+  }
+]

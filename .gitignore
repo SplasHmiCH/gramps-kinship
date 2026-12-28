@@ -1,0 +1,14 @@
+node_modules/
+.drafts/
+*.ged
+*.gpkg
+*.gramps
+*.gedcom
+*.sqlite*
+*.db
+*.zip
+.env*
+config.js
+DEPLOYMENT.local.md
+/*.png
+!/preview.png
