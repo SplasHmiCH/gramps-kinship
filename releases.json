@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.1.1",
+    "pluginApi": "1.0",
+    "sha": "85387074c20ebf23ef95549c01e075ead7c3d3f6",
+    "sha256": "85387074c20ebf23ef95549c01e075ead7c3d3f6200e3d94e85966111439ce1a",
+    "notes": "Select a search result to open its family tree by mouse, touch or keyboard."
+  },
+  {
     "version": "1.1.0",
     "pluginApi": "1.0",
     "sha": "5fdb63bf3c28b461110a509803671777a334ae82",

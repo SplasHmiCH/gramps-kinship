@@ -4,8 +4,15 @@
       "id": "local/kinship",
       "key": "kinship",
       "name": "Kinship",
-      "description": "Explore family branches and add or link relatives from any person in the tree.",
+      "description": "A modern, interactive family tree. Focus on anyone to see how relatives are connected, and add or link family members directly from the chart.",
       "versions": [
+        {
+          "version": "1.1.2",
+          "pluginApi": "1.0",
+          "sha": "8e5f46b7dd9452112aeb1857b730ef5d89370f96",
+          "sha256": "8e5f46b7dd9452112aeb1857b730ef5d89370f965fcb198105bfe53e1d4d55c1",
+          "notes": "Updated the plugin description and preserved separate bundles for each release."
+        },
         {
           "version": "1.1.1",
           "pluginApi": "1.0",

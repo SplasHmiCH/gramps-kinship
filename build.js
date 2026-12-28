@@ -17,6 +17,10 @@ const bundle = (
   await build({
     ...options,
     entryPoints: ['plugin.js'],
+    // Each version needs its own mirror directory even for metadata-only releases.
+    banner: {
+      js: `/*! Kinship ${manifest.version} | MIT | Copyright (c) 2026 varunsudarshan */`,
+    },
   })
 ).outputFiles[0].text
 const id = 'local/kinship'
@@ -35,7 +39,7 @@ const versions = [
     sha,
     sha256,
     notes:
-      'Select a search result to open its family tree by mouse, touch or keyboard.',
+      'Updated the plugin description and preserved separate bundles for each release.',
   },
   ...JSON.parse(readFileSync('releases.json')),
 ]

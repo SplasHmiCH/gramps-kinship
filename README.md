@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://varunsudarshan.github.io/gramps-kinship/"><strong>Live demo</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/varunsudarshan/gramps-kinship/releases/download/v1.1.1/kinship-1.1.1.zip">Download v1.1.1</a>
+  <a href="https://github.com/varunsudarshan/gramps-kinship/releases/download/v1.1.2/kinship-1.1.2.zip">Download v1.1.2</a>
   &nbsp;·&nbsp;
   <a href="docs/guide.md#installation">Setup guide</a>
 </p>

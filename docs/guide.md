@@ -4,11 +4,11 @@
 
 ## Installation
 
-Tested with **Gramps Web 26.12.1** and **plugin API 1.0**. Kinship uses a **self-hosted plugin mirror**. The official registry does not list it.
+Tested with **Gramps Web 26.12.1** and **plugin API 1.0**. If Kinship is available in **Settings → Plugins**, skip to step 2. Otherwise, use the self-hosted mirror below.
 
 ### 1. Server administrator · Host the plugin
 
-[Download the installation ZIP](https://github.com/varunsudarshan/gramps-kinship/releases/download/v1.1.1/kinship-1.1.1.zip) and extract it. The [release](https://github.com/varunsudarshan/gramps-kinship/releases/latest) includes the ready-to-serve `mirror/` directory, an example configuration, the standalone bundle and an offline demo.
+[Download the installation ZIP](https://github.com/varunsudarshan/gramps-kinship/releases/download/v1.1.2/kinship-1.1.2.zip) and extract it. The [release](https://github.com/varunsudarshan/gramps-kinship/releases/latest) includes the ready-to-serve `mirror/` directory, an example configuration, the standalone bundle and an offline demo.
 
 Serve `mirror/` at `/kinship-mirror/` on the same HTTPS origin as Gramps Web. To use only Kinship’s mirror, start with [config.example.js](../config.example.js). To keep the official mirror available too, use both entries below. Merge these settings into your frontend `config.js` to preserve any existing configuration.
 
@@ -117,7 +117,7 @@ npm run check
 
 The build produces `dist/plugin.js`, the self-hosted mirror and `demo.html`. Open the demo locally to try changes with fictional records.
 
-GitHub Actions runs these commands on pushes, pull requests and published releases. On tags and releases, the Gramps Web checker also compares the tag with the manifest version. To test a proposed tag locally, run `npm run check -- --tag v1.1.1` with the intended version.
+GitHub Actions runs these commands on pushes, pull requests and published releases. On tags and releases, the Gramps Web checker also compares the tag with the manifest version. To test a proposed tag locally, run `npm run check -- --tag v1.1.2` with the intended version.
 
 <details>
 <summary><strong>Browser and integration tests</strong></summary>
@@ -128,4 +128,4 @@ The integration test `node tests/sandbox.js` writes fictional records. Use an is
 
 </details>
 
-[Report a bug or request a feature](https://github.com/varunsudarshan/gramps-kinship/issues/new) · [MIT license](../LICENSE) · [Third-party notices](https://github.com/varunsudarshan/gramps-kinship/releases/download/v1.1.1/THIRD_PARTY_LICENSES.txt)
+[Report a bug or request a feature](https://github.com/varunsudarshan/gramps-kinship/issues/new) · [MIT license](../LICENSE) · [Third-party notices](https://github.com/varunsudarshan/gramps-kinship/releases/download/v1.1.2/THIRD_PARTY_LICENSES.txt)
