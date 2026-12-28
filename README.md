@@ -17,3 +17,5 @@
 </p>
 
 [![Kinship showing four generations, with Ira Mehta selected and her relatives in the side panel](docs/kinship.png)](https://varunsudarshan.github.io/gramps-kinship/)
+
+> **Disclaimer** — Kinship is 100% vibe coded.
