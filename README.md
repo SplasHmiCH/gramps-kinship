@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <strong>A modern family tree for Gramps Web</strong><br>
-  Select a person to see their parents, siblings, partners and children.<br>
-  Click <strong>+</strong> on any card to add or link a relative.
+  <strong>Build your family tree together.</strong><br>
+  Everyone remembers a different part of the family story.<br>
+  Select anyone to see their closest relatives, then click <strong>+</strong> to add someone you missed.
 </p>
 
 <p align="center">
@@ -20,6 +20,6 @@
 
 ## What’s next
 
-We’re planning to let you share selected branches of your tree. People you invite will be able to view those branches and suggest corrections or new relatives for you to review.
+We’re planning private branch sharing so relatives can suggest corrections and additions for you to review.
 
 > **Disclaimer** — Kinship is 100% vibe coded.
