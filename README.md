@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>Explore your family tree and add relatives directly from the chart.</strong>
+  <strong>A modern family tree for Gramps Web</strong><br>
+  Select anyone to see who’s related to them. Add relatives right from their card.
 </p>
 
 <p align="center">
@@ -16,21 +17,31 @@
 
 [![Kinship showing four generations, with Ira Mehta selected and her relatives in the side panel](docs/kinship.png)](https://varunsudarshan.github.io/gramps-kinship/)
 
-**Try it in the [demo](https://varunsudarshan.github.io/gramps-kinship/).** Click the **+** on Ira Mehta’s card, choose **Child**, and add a name. The new card appears alongside Leela and Kabir. The demo uses a fictional family, needs no account, and resets when you reload.
+## See the family from anyone’s point of view
 
-## Explore a branch
+In the [live demo](https://varunsudarshan.github.io/gramps-kinship/), **Ira Mehta** is in focus. Her brother Nikhil is beside her, her parents are above her, and her children are below.
 
-- **Find anyone.** Press <kbd>/</kbd> and enter a name or Gramps ID. Pick a result to open their family. Use **Previous person** to retrace your steps or **Home person** to return home.
-- **Change the view.** Choose **Family**, **Ancestors** or **Descendants** and show up to five generations in each direction. Select any card to explore that person’s branch.
-- **Move around.** Drag to pan, pinch or scroll to zoom, and choose **Fit tree** to see the whole branch. [See the mobile layout in dark mode](docs/mobile.png).
+Select **Dev Mehta**, Ira’s father. The chart redraws around Dev. Nikhil now appears alongside Ira under **Children**. The side panel groups everyone by their relationship to the person in focus, so you can tell who’s who without following lines across the chart.
 
-## Add relatives and trace connections
+[![Dark mode with Dev in focus. His parents Vikram and Tara, partner Maya, and children Ira and Nikhil are listed in the side panel.](docs/focus.png)](https://varunsudarshan.github.io/gramps-kinship/)
 
-| Add a relative | Find a relationship path |
+## Add relatives right on the tree
+
+Click **+** on any person’s card to add a parent, sibling, partner or child. Choose **New person** or **Link existing**. If someone has multiple partners, you can choose which family the new relative belongs to.
+
+**Try it yourself.** Click **+** on Ira’s card, select **Child**, and enter a name. The new card appears alongside Leela and Kabir. The demo uses a fictional family and resets when you reload.
+
+| Add a child | See how two people are related |
 | --- | --- |
-| Choose a parent, sibling, partner or child. If they’re already in Gramps, use **Link existing** and check their ID. | Select a person, choose **Find relationship path** in the toolbar, then search for someone else. |
-| ![Adding Priya Sen as a child of Ira Mehta and Arjun Sen](docs/add-relative.png) | ![The path from Ira through her father Dev to her grandfather Vikram](docs/path.png) |
-| For people with multiple partners, choose the family the new relative belongs to. | The shortest path follows recorded family links, including partners and siblings. Select any step to explore that branch. |
+| ![Adding Priya Sen as a child of Ira Mehta and Arjun Sen](docs/add-relative.png) | ![Relationship path from Ira through her father Dev to her grandfather Vikram](docs/path.png) |
+| Already have a record for this person? Check their Gramps ID before linking. | Choose **Find relationship path** and search for a second person. Select any step to focus on that branch. |
+
+## Explore at your own pace
+
+- **Light and dark modes.** Switch themes in the toolbar or expand the tree to fill your screen. [See the mobile layout](docs/mobile.png).
+- **Quick search.** Press <kbd>/</kbd> to find someone by name or Gramps ID. Use **Previous person** to retrace your steps.
+- **Three views.** Switch between **Family**, **Ancestors** and **Descendants**. Show up to five generations in each direction.
+- **Touch and mouse controls.** Drag to pan, pinch or scroll to zoom, and choose **Fit tree** to see the whole branch.
 
 **Privacy and permissions.** Kinship reads the people and families visible to your Gramps Web account into browser memory. Edits go to your own Gramps Web server. Kinship sends no family records to the public demo or to analytics services.
 
